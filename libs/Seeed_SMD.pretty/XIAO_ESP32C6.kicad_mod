@@ -1,0 +1,354 @@
+(footprint "XIAO_ESP32C6"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Seeed Studio XIAO ESP32-C6, 14 castellated edge pads, 2.54 mm pitch, 17.8 x 21 mm. Pad geometry from Seeed's published KiCad footprint (XIAO-ESP32-C6-SMD). USB-C at -Y, antenna at +Y.")
+	(tags "Seeed XIAO ESP32-C6 module castellated")
+	(property "Reference" "REF**"
+		(at 0 -13.8 0)
+		(layer "F.SilkS")
+		(uuid "940c0cbe-3013-4206-8925-9718b5bebec4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "XIAO_ESP32C6"
+		(at 0 12.5 0)
+		(layer "F.Fab")
+		(uuid "11dd6ead-ff7a-4eef-9368-e85c51516054")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e48bb857-f8bc-404e-8270-86bfa7697f84")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Seeed Studio XIAO ESP32-C6 module, castellated SMD"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "33c37882-2e36-4213-b4a7-98a6183d1229")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -8.9 -10.5)
+		(end -4.5 -10.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ca6a9d1a-dd78-4688-b173-66c9f573d31a")
+	)
+	(fp_line
+		(start -8.9 10.5)
+		(end 8.9 10.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "70c03ce0-93f8-4f2d-aec1-f35ef54a4221")
+	)
+	(fp_line
+		(start -4.5 -12.05)
+		(end 4.5 -12.05)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "96db9b96-13c2-4a2e-b9d9-0b5a1631777d")
+	)
+	(fp_line
+		(start -4.5 -10.5)
+		(end -4.5 -12.05)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e8787a59-4f83-4013-9f42-dc7ce9a5b244")
+	)
+	(fp_line
+		(start 4.5 -10.5)
+		(end 4.5 -12.05)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0de0563a-2c5f-4c38-a7d2-b3b7a3fef9b6")
+	)
+	(fp_line
+		(start 4.5 -10.5)
+		(end 8.9 -10.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5b966954-6965-4f89-bb89-087a2cf657b0")
+	)
+	(fp_circle
+		(center -10.4 -7.62)
+		(end -10.2 -7.62)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "40dcea27-16aa-446f-bf71-25a81137ec64")
+	)
+	(fp_rect
+		(start -9.725 -12.3)
+		(end 9.725 10.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "cd651ea8-c252-4be9-97bb-c7bb56903342")
+	)
+	(fp_rect
+		(start -8.9 -10.5)
+		(end 8.9 10.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ec32dd48-f9e3-4449-bdc7-46f38b62af9c")
+	)
+	(fp_rect
+		(start -4.5 -12.05)
+		(end 4.5 -10.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "f55720d7-9ce4-45f5-9a71-566aa65f5a4f")
+	)
+	(fp_text user "Antenna keepout"
+		(at 0 14.6 0)
+		(layer "Cmts.User")
+		(uuid "a4439e7a-4908-4d84-89a3-bd857cfe7ee3")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "USB-C"
+		(at 0 -8.5 0)
+		(layer "F.Fab")
+		(uuid "99f2983d-a1b1-4e7f-99b5-fe3bbc6d796f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f77fd260-65eb-4aa8-be06-23e7f0c73f35")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -8.1 -7.62)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "7cb04f82-50f8-4f22-a068-a78406296d2a")
+	)
+	(pad "2" smd roundrect
+		(at -8.1 -5.08)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "ec78c797-6bd1-4504-9d5f-2c4ff9fd58d3")
+	)
+	(pad "3" smd roundrect
+		(at -8.1 -2.54)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "c6cc993b-a076-4eaf-b6c3-a088773f6ff1")
+	)
+	(pad "4" smd roundrect
+		(at -8.1 0)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "04ed9871-b6be-4e89-ae68-5606765230ca")
+	)
+	(pad "5" smd roundrect
+		(at -8.1 2.54)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "06aa82b8-703c-4b73-a33f-655103500dd8")
+	)
+	(pad "6" smd roundrect
+		(at -8.1 5.08)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "644ba4f1-fd31-4c96-843f-7e17e2bee66e")
+	)
+	(pad "7" smd roundrect
+		(at -8.1 7.62)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "b0bfb61a-d9a9-4666-a4b3-78535e48acab")
+	)
+	(pad "8" smd roundrect
+		(at 8.1 7.62)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "7f1e4ca7-b428-4d31-b8e0-23a8aaa6604f")
+	)
+	(pad "9" smd roundrect
+		(at 8.1 5.08)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "30294dce-d03b-4a82-8c8f-aeef1a57ff3e")
+	)
+	(pad "10" smd roundrect
+		(at 8.1 2.54)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "20ee9afe-80d1-4854-b9a9-f39f602b34f7")
+	)
+	(pad "11" smd roundrect
+		(at 8.1 0)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "386444e0-43ea-4b71-9977-56a10a0aa952")
+	)
+	(pad "12" smd roundrect
+		(at 8.1 -2.54)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "159075d5-84f9-4410-abeb-2dfcac10f66c")
+	)
+	(pad "13" smd roundrect
+		(at 8.1 -5.08)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "89461acd-13ea-4186-8929-ee5210e594b6")
+	)
+	(pad "14" smd roundrect
+		(at 8.1 -7.62)
+		(size 2.75 2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "b4510ae2-480b-4abf-909d-9fc983ce8c3a")
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "5432ef38-06fc-4dd0-9ffa-8553adab1056")
+		(name "Under-module test pads keepout")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -2.6 -9.8) (xy 2.6 -9.8) (xy 2.6 7.1) (xy -2.6 7.1)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "5e9cad4d-a392-4c7b-a827-5eb3a4552fe0")
+		(name "Antenna keepout")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -9.4 8.7) (xy 9.4 8.7) (xy 9.4 12.5) (xy -9.4 12.5)
+			)
+		)
+	)
+	(embedded_fonts no)
+)
