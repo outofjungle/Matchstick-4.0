@@ -587,8 +587,8 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 2.0,
         "tuning_profile": "",
-        "via_diameter": 0.8,
-        "via_drill": 0.4
+        "via_diameter": 1.2,
+        "via_drill": 0.6
       },
       {
         "clearance": 0.2,
@@ -635,10 +635,6 @@
       {
         "netclass": "Signal",
         "pattern": "D2"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "+5V"
       },
       {
         "netclass": "Power",

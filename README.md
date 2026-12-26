@@ -114,10 +114,11 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 ### PCB
 
 - 2 layers, 1.6 mm, 40 × 34 mm.
-- **Back side (B.Cu):** U1 (XIAO), U2 (74HCT125D), C1, logo. **Front side (F.Cu):** J4, C2, SW1, SW2, D1, D2, R1, R2.
+- **Back side (B.Cu):** U1 (XIAO), U2 (74HCT125D), C1. **Front side (F.Cu):** J4, C2, SW1, SW2, D1, D2, R1, R2.
 - Two unplated M2 mounting holes (H1, H2) at x = 186.0 mm, centred between the left and right edges, mirrored top and bottom about the board's horizontal centre line. The pad rows of the XIAO run along the top and bottom of the board; the switch/LED clusters sit above and below C2.
 - U1's footprint carries an **antenna keepout** (no copper on any layer at the antenna end) and a **keepout under the module's bottom test pads** on its own side. See [`docs/xiao-esp32c6.md`](docs/xiao-esp32c6.md).
-- Routed: the +5V path from the XIAO pad to the terminal block is 1.0 mm wide (2.0 mm at J4); signals are 0.4 mm; vias are 0.8/0.4 mm. Ground is a copper pour on both layers.
+- Routed: the +5V trunk is 2.0 mm wide (0.8 mm for the branch to U2/C1); signals are 0.4 mm; vias are 0.8/0.4 mm (1.2/0.6 mm for +5V). Ground is a copper pour on both layers, stitched with vias.
+- **Silkscreen art (front):** footprint `Logo:callisto-starburst` is a halftone cat with a wavy starburst radiating from its nose across the whole board, with a 1 mm gap around the cat. Every dot, hole and gap is at least 0.2 mm so JLCPCB and PCBWay can print it. The generator scripts are in [`scripts/`](scripts/) (the source photo is not in the repo). Part labels and outlines print on top of the art.
 
 ## Known issues and limitations (initial commit)
 
@@ -137,6 +138,7 @@ sym-lib-table              Project symbol libraries (point into libs/)
 fp-lib-table               Project footprint libraries (point into libs/)
 libs/                      Project-local copies of the custom symbols and footprints
 docs/                      Research notes and design decisions
+scripts/                   Python scripts that generated the silkscreen art (halftone, starburst, bitmap-to-footprint)
 LICENSE                    MIT
 ```
 
@@ -160,7 +162,7 @@ LICENSE                    MIT
 | `libs/Seeed.kicad_sym`, `libs/Seeed_SMD.pretty` | `XIAO_ESP32C6` symbol and footprint | U1 |
 | `libs/Custom.kicad_sym` | `74HCT125D` symbol | U2 |
 | `libs/SparkFun.kicad_sym`, `libs/SparkFun.pretty` | `SparkFun_COM-08720` symbol and footprint | SW1, SW2 |
-| `libs/Logo.pretty` | `Cat1-Logo_15x8.7mm_SilkScreen` footprint | Board logo |
+| `libs/Logo.pretty` | `callisto-starburst` footprint | Front silkscreen art (halftone cat and starburst) |
 
 The same parts also live in the author's [outofjungle-kicad-library](https://github.com/outofjungle/outofjungle-kicad-library). That repo is the master copy for new parts, and the copies in `libs/` are a snapshot taken at this commit. Standard KiCad libraries (`Device`, `Connector`, `power`, `Resistor_SMD`, and so on) come with KiCad.
 
