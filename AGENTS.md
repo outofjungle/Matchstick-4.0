@@ -23,7 +23,7 @@ Matchstick 4.0 is a 2-layer, 40 x 34 mm KiCad 10 board. A Seeed XIAO ESP32-C6 (c
 7. **Do not edit KiCad files while KiCad has the project open.** Close it or reload afterwards. Prefer `kicad-cli` and KiCad's Python (`pcbnew`) over hand-editing s-expressions. Do not hand-edit the generated silkscreen footprint `libs/Logo.pretty/callisto-starburst.kicad_mod`; regenerate it (below).
 8. **Libraries are project-local.** Custom symbols and footprints live in `libs/` and are referenced via `${KIPRJMOD}/libs/...` in `sym-lib-table` and `fp-lib-table`. The master copy of new parts is the author's [outofjungle-kicad-library](https://github.com/outofjungle/outofjungle-kicad-library); `libs/` is a snapshot. Do not rely on global library tables.
 9. **Self-contained docs.** Every reference must resolve from GitHub: a file in this repo or an http(s) link. Do not mention local paths, private or unlinked repos, or past conversations. Link an external project at its first mention in a file.
-9. **Privacy.** Do not put personal details in requests to outside services.
+10. **Privacy.** Do not put personal details in requests to outside services.
 
 ## Design constraints to respect
 
