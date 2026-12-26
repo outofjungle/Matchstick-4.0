@@ -45,7 +45,7 @@ Seeed publishes **no current rating for the 5V pad**. From the PCB file (4 layer
 
 - VBUS tracks on F.Cu: 0.127 mm (3 short segments, 0.8 mm total) and 0.254 mm (5 segments, 1.4 mm total). On B.Cu: 0.381 mm (2 segments, 1.8 mm total).
 - Two F.Cu copper zones also carry VBUS, so the narrow segments are short necks, not the whole path.
-- A 0.127 mm (5 mil) neck on an outer layer carries roughly 0.4 A at a 10 °C rise by IPC-2221. This is my estimate from the trace geometry, not a Seeed specification. The zones add margin, but Seeed doesn't say how much.
+- A 0.127 mm (5 mil) neck on an outer layer carries roughly 0.4 A at a 10 °C rise by IPC-2221. This is an estimate from the trace geometry, not a Seeed specification. The zones add margin, but Seeed doesn't say how much.
 
 Treat **about 0.5 A** as the safe design budget for the 5V pad. Pulling 1 A or more through it is out of spec territory.
 
@@ -66,7 +66,7 @@ Decisions made 2026-12-25:
 
 1. **Resettable fuse: not used.** The board relies on the USB source's own protection.
 2. **C2 stays 1000 µF** for this transitional revision. The parts are on hand, and the same capacitor has worked when powered from USB on an earlier design. Known risk: plug-in inrush exceeds the USB guideline of about 10 µF, so some hosts may brown out or shut the port. Revisit (about 100 µF or a soft-start) in a later hardware revision.
-3. **PCB traces from the XIAO 5V pad to J4:** at least 0.5 mm wide (1 mm preferred), with an equally wide GND return. Applies when the PCB is reworked.
+3. **PCB traces from the XIAO 5V pad to J4:** at least 0.5 mm wide (1 mm preferred), with an equally wide GND return. Implemented: the +5V trunk is 2.0 mm and GND is a pour on both layers (see `docs/routing.md`).
 4. **Separate supply for larger loads:** deferred to a future hardware revision.
 
 ## Unverified

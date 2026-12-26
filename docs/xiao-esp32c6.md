@@ -99,7 +99,7 @@ Seeed publishes `XIAO-ESP32-C6-SMD` symbol and footprint (see Sources). Matchsti
 
 Only the pad geometry (a fact about the module) is taken from Seeed's footprint.
 
-## Verification of our symbol and footprint against Seeed (2026-12-23)
+## Verification of the Matchstick symbol and footprint against Seeed (2026-12-23)
 
 Compared programmatically against Seeed's published `XIAO-ESP32-C6-SMD` footprint and symbol, and against Seeed's own module PCB (`XIAO_ESP32_C6_v1.0_SCH&PCB_260114.zip`):
 

@@ -28,7 +28,7 @@ Matchstick 4.0 is a 2-layer, 40 x 34 mm KiCad 10 board. A Seeed XIAO ESP32-C6 (c
 
 **Power**
 - Everything runs from the XIAO's USB-C through its 5V pad (raw VBUS, no fuse, no diode, no reverse protection). Budget about 0.5 A total; the radio uses part of it. See `docs/xiao-power-path.md`.
-- Decided 2026-12-25: no resettable fuse; C2 stays 1000 uF for this transitional revision; a separate supply for larger loads is deferred. Revisit candidates are listed in `docs/design-review.md`.
+- Power decisions (no fuse, C2 value, separate supply deferred) are recorded in `docs/xiao-power-path.md`. Revisit candidates are in `docs/design-review.md`.
 - +5V trunk is net class `Power 2`: 2.0 mm track, 1.2/0.6 mm vias. GND is class `Power`: 1.0 mm.
 
 **Pins** (full table in the README and `docs/pin-mapping.md`)

@@ -29,7 +29,7 @@ USB-C (on XIAO)
 - **The whole board is powered from the XIAO's USB-C port.** There is no barrel jack, no fuse and no reverse-protection diode.
 - The XIAO's 5V pad is wired directly to Seeed's USB VBUS net, so it passes whatever the USB source provides. It feeds the +5V rail (the buffer, the 1000 µF capacitor and two pins on the terminal block).
 - Seeed publishes no current rating for the 5V pad. Treat **about 0.5 A** as the design budget (a standard USB port gives 500 mA, shared with the radio). Details and the copper analysis: [`docs/xiao-power-path.md`](docs/xiao-power-path.md).
-- C2 (1000 µF) is kept for this transitional design. Its plug-in inrush exceeds the USB guideline of about 10 µF, so some hosts may brown out or shut the port. Revisit in a later revision.
+- C2 (1000 µF) exceeds the USB plug-in capacitance guideline, so some hosts may brown out or shut the port. Rationale and the decisions behind the power design: [`docs/xiao-power-path.md`](docs/xiao-power-path.md).
 
 ### XIAO ESP32-C6 pin usage (U1)
 
@@ -52,7 +52,7 @@ Pad numbers follow Seeed's footprint: 1 to 7 along one edge (the top row on the 
 | 13 | GND | n/a | GND | Ground |
 | 14 | 5V | n/a | +5V | USB 5 V, feeds the +5V rail |
 
-**The net names `C1`, `C2`, `D1` and `D2` are signals (clock 1, clock 2, data 1, data 2) and are not the parts C1, C2, D1 and D2.** They may be renamed later.
+**The net names `C1`, `C2`, `D1` and `D2` are signals (clock 1, clock 2, data 1, data 2) and are not the parts C1, C2, D1 and D2.**
 
 ### Signal path: GPIO to terminal block
 

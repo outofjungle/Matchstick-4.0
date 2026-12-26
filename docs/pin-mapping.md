@@ -17,7 +17,7 @@ Taken from the netlist of Matchstick 3.0.
 
 All other pins are unconnected. 3.3 V is not used.
 
-## Proposed XIAO ESP32-C6 mapping
+## XIAO ESP32-C6 mapping
 
 | Net | XIAO pad | XIAO label | GPIO | Reason |
 |-----|---------:|------------|------|--------|
@@ -43,19 +43,13 @@ Reasoning:
 
 ## Deviations from 3.0 (to follow KiCad and hardware best practices)
 
-The module mapping above is implemented as proposed.
-
 | # | Change | Why |
 |---|--------|-----|
-| 1 | Power comes only from the XIAO's USB-C. There is no barrel jack and no Schottky diode, and the XIAO 5V pad (a `power_out` pin) feeds the +5V rail directly. (An earlier draft added a Schottky diode to isolate USB from a barrel jack; removed 2026-12-25 when the jack was dropped.) | One supply only, so nothing to isolate. See `docs/xiao-power-path.md` for the current limits. |
-| 2 | The button has no external pull-up or debounce capacitor, as in 3.0. (An earlier draft added a 10 kΩ pull-up and a 100 nF capacitor, since removed. The reference R2 is now the second LED's resistor.) Firmware must enable the internal pull-up on D3 (GPIO21) and D9 (GPIO20) and debounce in software. | Fewer parts, same behaviour as the working 3.0 design. |
+| 1 | Power comes only from the XIAO's USB-C. There is no barrel jack and no Schottky diode, and the XIAO 5V pad (a `power_out` pin) feeds the +5V rail directly. | One supply only, so nothing to isolate. See `docs/xiao-power-path.md` for the current limits. |
+| 2 | The button has no external pull-up or debounce capacitor, as in 3.0. Firmware must enable the internal pull-up on D3 (GPIO21) and D9 (GPIO20) and debounce in software. | Fewer parts, same behaviour as the working 3.0 design. |
 | 3 | Net names: the GPIO nets are `LED1`/`LED2` and `SW1`/`SW2`. 3.0 called the LED net `LED` and also had a mid-net labelled `LED2` (between the LED and its resistor), which would have been confused with a second LED. The mid-net now takes KiCad's automatic name. | Clearer names. |
 | 4 | Mark every unused module pin with a no-connect flag. | ERC cleanliness. 3.0 left them as unconnected pins. |
 | 5 | Local library tables (`sym-lib-table`, `fp-lib-table`) in the project. | 3.0 depended on a global table that didn't list every footprint library, so ERC and DRC reported missing libraries. |
 | 6 | Symbols and footprints in the project match the library versions. | 3.0 had symbol mismatches against the library. |
 
 The power change and the button change do not affect the module mapping.
-
-## Revision 2026-12-25: pins regrouped by board position
-
-After the PCB placement settled, the pin assignment was reordered so each switch and LED cluster uses the two nearest pads on its own side of the XIAO (see the table above). The earlier mapping had all four terminal-block signals on pads 1 to 4 and all clusters on pads 8 to 11. Signal roles did not change, only which pad carries them. The previous assignment is in git history (initial commit).

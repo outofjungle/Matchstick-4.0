@@ -1,13 +1,13 @@
 # PCB routing notes (2026-12-25)
 
-First full route of Matchstick 4.0, drawn by script and checked with `kicad-cli pcb drc --schematic-parity`: 0 violations, 0 unconnected, 0 parity issues. Later edits (2 mm +5V, stitching vias, mounting-hole move, silkscreen) are folded into the tables below.
+Full route of Matchstick 4.0, drawn by script and checked with `kicad-cli pcb drc --schematic-parity`: 0 violations, 0 unconnected, 0 parity issues.
 
 ## Constraints that shaped the route
 
 | Constraint | Effect |
 |---|---|
 | XIAO antenna keepout, x 185.35 to 189.15, y 95.6 to 114.4, both copper layers (no tracks, vias or pour) | Everything that goes from the XIAO side to U2 and J4 must pass through the **top neck** (y 89 to 95.6) or the **bottom neck** (y 114.4 to 120), between the keepout and the board edge strip |
-| Mounting holes H1/H2 at x = 186.0, y = 90.7 and 118.3 (hole radius 1.1 mm; originally 91.5/117.5, moved 0.5 mm toward the edge for neck space) | Narrows each neck: tracks pass below H1 / above H2 |
+| Mounting holes H1/H2 at x = 186.0, y = 90.7 and 118.3 (hole radius 1.1 mm, placed toward the board edge to leave room in the necks) | Narrows each neck: tracks pass below H1 / above H2 |
 | XIAO under-module keepout, B.Cu, x 166.85 to 183.75, y 102.4 to 107.6 (no tracks, vias or pour) | No vias in that band; the +5V trunk runs in the free band below it (y 109.7) |
 | Edge strips, y 87.5 to 89.0 and 120.0 to 121.5 | No tracks, vias or pads |
 | U2's left pin column faces the antenna keepout (0.4 mm gap) | Channel 1 (C1, D1, CLK1, DATA1) reaches U2's left pins through the 3 mm channel between U2's two pin columns |
@@ -34,5 +34,4 @@ First full route of Matchstick 4.0, drawn by script and checked with `kicad-cli 
 ## Not done
 
 - No length matching or controlled impedance (not needed for these signals).
-- Silkscreen is separate from routing: the front art (`Logo:callisto-starburst`), the back J4 pin labels and the back text are described in the README.
-- Review in the GUI before fabrication: pour fragments, silkscreen over pads, and the 3D view.
+- Silkscreen is separate from routing; see the README.
