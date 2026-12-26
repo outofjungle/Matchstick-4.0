@@ -4,6 +4,8 @@ Outside-reviewer pass over the schematic, PCB, project settings, docs and 3D ren
 
 **How this file works.** It lists only improvements that are still open. Not all of them will be done in 4.0; the rest are carried to future designs. When an item is addressed in this design, **delete it from this file** in the same commit (see `AGENTS.md`). An item that is consciously rejected is also removed, with the reason recorded in the relevant doc under `docs/`. Whatever remains here is the backlog for the next revision.
 
+**The 4.0 schematic is frozen.** Items that need a schematic change (the electrical items E1 to E10 and the BOM item L3) are for the next revision, not this design.
+
 Priority: **A** fix before fabrication if at all possible, **B** worth doing, **C** polish or process.
 
 What the review found correct (not to be re-litigated): 74HCT125 pinout and OE pins tied to GND, channel mapping, J4 pin order (GND, DATA, CLK, +5V per channel), HCT input thresholds with 3.3 V logic.
