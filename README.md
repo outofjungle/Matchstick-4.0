@@ -12,19 +12,6 @@ Matchstick 4.0 is the successor to [Matchstick 3.0](https://github.com/outofjung
 |---|---|
 | ![Matchstick 4.0, front: halftone cat and starburst silkscreen, terminal block and 1000 uF capacitor](docs/img/3d-top.png) | ![Matchstick 4.0, back: pin labels, 74HCT125D, title text and the XIAO's pad rows](docs/img/3d-bottom.png) |
 
-## Status
-
-**Work in progress.** The schematic is complete (ERC clean) and the PCB is placed and fully routed (DRC with schematic parity: 0 violations, 0 unconnected). It still needs a GUI review (silkscreen, pours, 3D view) before fabrication. Nothing has been fabricated.
-
-| Step | State |
-|------|-------|
-| Research and pin mapping (`docs/`) | done |
-| XIAO ESP32-C6 symbol and footprint | done (`libs/`, also in [outofjungle-kicad-library](https://github.com/outofjungle/outofjungle-kicad-library)) |
-| Schematic | done, ERC 0 violations |
-| PCB placement | done |
-| PCB routing | done, DRC clean (see [`docs/routing.md`](docs/routing.md)) |
-| GUI review and fabrication files | not started |
-
 ## Hardware overview
 
 ```
@@ -131,28 +118,36 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 ## Repository layout
 
 ```
-Matchstick-4.0.kicad_pro   KiCad project
-Matchstick-4.0.kicad_sch   Schematic
-Matchstick-4.0.kicad_pcb   PCB layout
-Matchstick-4.0.kicad_dru   Custom design rules
-sym-lib-table              Project symbol libraries (point into libs/)
-fp-lib-table               Project footprint libraries (point into libs/)
-libs/                      Project-local copies of the custom symbols and footprints
-docs/                      Research notes and design decisions
-docs/img/                  Source image for the silkscreen art
-scripts/                   Silkscreen-art generators (see scripts/README.md) and render_3d.sh
-.githooks/                 pre-commit hook: a PCB change must come with fresh 3D images
-LICENSE                    MIT
+.
+├── Matchstick-4.0.kicad_pro      KiCad project
+├── Matchstick-4.0.kicad_sch      Schematic
+├── Matchstick-4.0.kicad_pcb      PCB layout
+├── Matchstick-4.0.kicad_dru      Custom design rules (fab limits)
+├── sym-lib-table                 Project symbol libraries (point into libs/)
+├── fp-lib-table                  Project footprint libraries (point into libs/)
+│
+├── libs/                         Project-local symbols and footprints
+│   ├── Seeed.kicad_sym           XIAO ESP32-C6 symbol (U1)
+│   ├── Seeed_SMD.pretty/         XIAO ESP32-C6 footprint with antenna and test-pad keepouts
+│   ├── Custom.kicad_sym          74HCT125D symbol (U2)
+│   ├── SparkFun.kicad_sym        COM-08720 button symbol (SW1, SW2)
+│   ├── SparkFun.pretty/          COM-08720 button footprint
+│   └── Logo.pretty/              callisto-starburst front silkscreen art
+│
+├── docs/
+│   ├── xiao-esp32c6.md           XIAO research: pinout, special pins, mechanical, sources
+│   ├── pin-mapping.md            Matchstick 3.0 (StampS3) to 4.0 (XIAO) mapping and changes
+│   ├── xiao-power-path.md        How much current the XIAO's 5V pad can pass
+│   ├── routing.md                Routing constraints, widths and the route summary
+│   ├── gpio-boot-states.md       GPIO reset and boot behaviour of the pins in use
+│   ├── design-review.md          Open improvements from an outside review (backlog)
+│   └── img/                      3D previews (3d-top, 3d-bottom) and the source photo for the art
+│
+├── scripts/                      Silkscreen-art generators (see scripts/README.md), render_3d.sh
+├── .githooks/pre-commit          Rejects a PCB change committed without fresh 3D previews
+├── AGENTS.md                     Working rules and design constraints (CLAUDE.md imports it)
+└── LICENSE                       MIT
 ```
-
-| Document | Contents |
-|----------|----------|
-| [`docs/xiao-esp32c6.md`](docs/xiao-esp32c6.md) | XIAO ESP32-C6 research: pinout, special pins, mechanical, sources |
-| [`docs/pin-mapping.md`](docs/pin-mapping.md) | Matchstick 3.0 (StampS3) to 4.0 (XIAO) mapping and the changes from 3.0 |
-| [`docs/xiao-power-path.md`](docs/xiao-power-path.md) | How much current the XIAO's 5V pad can pass |
-| [`docs/routing.md`](docs/routing.md) | PCB routing constraints, widths and the route summary |
-| [`docs/gpio-boot-states.md`](docs/gpio-boot-states.md) | GPIO reset and boot behaviour of the pins in use |
-| [`docs/design-review.md`](docs/design-review.md) | Open improvements from an outside design review (backlog) |
 
 ## Building
 

@@ -4,7 +4,7 @@ Instructions for AI agents (and humans) working on Matchstick 4.0. The README de
 
 ## Project in one paragraph
 
-Matchstick 4.0 is a 2-layer, 40 x 34 mm KiCad 10 board. A Seeed XIAO ESP32-C6 (castellated SMD module, on the back) drives a 74HCT125D quad buffer that level-shifts four signals (two clock/data pairs) from 3.3 V to 5 V onto an 8-pin screw terminal (J4). It has two buttons and two LEDs. USB-C on the XIAO is the only power input. It succeeds [Matchstick 3.0](https://github.com/outofjungle/Matchstick-3.0) (M5Stack StampS3 and barrel jack). The project is MIT licensed and is at the "needs GUI review before fabrication" stage; nothing has been fabricated.
+Matchstick 4.0 is a 2-layer, 40 x 34 mm KiCad 10 board. A Seeed XIAO ESP32-C6 (castellated SMD module, on the back) drives a 74HCT125D quad buffer that level-shifts four signals (two clock/data pairs) from 3.3 V to 5 V onto an 8-pin screw terminal (J4). It has two buttons and two LEDs. USB-C on the XIAO is the only power input. It succeeds [Matchstick 3.0](https://github.com/outofjungle/Matchstick-3.0) (M5Stack StampS3 and barrel jack). The project is MIT licensed.
 
 ## Rules
 
