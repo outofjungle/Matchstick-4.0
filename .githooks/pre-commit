@@ -1,0 +1,22 @@
+#!/bin/sh
+# Refuse a commit that changes the PCB without also updating the 3D preview images.
+# Enable once per clone:  git config core.hooksPath .githooks
+# Fix:  scripts/render_3d.sh && git add docs/img/3d-top.png docs/img/3d-bottom.png
+# Bypass (not recommended):  git commit --no-verify
+staged=$(git diff --cached --name-only)
+echo "$staged" | grep -qx 'Matchstick-4.0.kicad_pcb' || exit 0
+missing=""
+for img in docs/img/3d-top.png docs/img/3d-bottom.png; do
+  echo "$staged" | grep -qx "$img" || missing="$missing $img"
+done
+[ -z "$missing" ] && exit 0
+cat >&2 <<MSG
+The PCB changed, so the 3D preview images must be regenerated and committed with it.
+Not staged:$missing
+
+  scripts/render_3d.sh
+  git add docs/img/3d-top.png docs/img/3d-bottom.png
+
+(Use 'git commit --no-verify' only if the change cannot affect the render.)
+MSG
+exit 1

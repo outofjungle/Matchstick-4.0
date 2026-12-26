@@ -4,6 +4,14 @@ A small USB-C powered controller board for driving addressable LED lighting. A S
 
 Matchstick 4.0 is the successor to Matchstick 3.0, which used an M5Stack StampS3 and a barrel jack. The XIAO replaces the StampS3 and its USB-C replaces the barrel jack as the only power input.
 
+## Preview
+
+3D renders from KiCad (front and back). The XIAO module and the two push buttons have no 3D models yet, so they appear as bare pads.
+
+| Front | Back |
+|---|---|
+| ![Matchstick 4.0, front: halftone cat and starburst silkscreen, terminal block and 1000 uF capacitor](docs/img/3d-top.png) | ![Matchstick 4.0, back: pin labels, 74HCT125D, title text and the XIAO's pad rows](docs/img/3d-bottom.png) |
+
 ## Status
 
 **Work in progress.** The schematic is complete (ERC clean) and the PCB is placed and fully routed (DRC with schematic parity: 0 violations, 0 unconnected). It still needs a GUI review (silkscreen, pours, 3D view) before fabrication. Nothing has been fabricated.
@@ -119,7 +127,7 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 - U1's footprint carries an **antenna keepout** (no copper on any layer at the antenna end) and a **keepout under the module's bottom test pads** on its own side. See [`docs/xiao-esp32c6.md`](docs/xiao-esp32c6.md).
 - Routed: the +5V trunk is 2.0 mm wide (0.8 mm for the branch to U2/C1); signals are 0.4 mm; vias are 0.8/0.4 mm (1.2/0.6 mm for +5V). Ground is a copper pour on both layers, stitched with 17 vias.
 - **Silkscreen art (front):** footprint `Logo:callisto-starburst` is a halftone cat with a wavy starburst radiating from its nose across the whole board, with a 1 mm gap around the cat. Every dot, hole and gap is at least 0.2 mm so JLCPCB and PCBWay can print it. The source photo is [`docs/img/callisto.png`](docs/img/callisto.png) and the steps to regenerate the footprint are in [`scripts/README.md`](scripts/README.md). Part labels and outlines print on top of the art.
-- **Silkscreen (back):** mirrored net labels beside each J4 pin (`+5V`, `C2`, `D2`, `GND`, `+5V`, `C1`, `D1`, `GND` from pin 8 down to pin 1), `MATCHSTICK 0x04`, `0x76656E Labs 2026`, and a `JLCJLCJLCJLC` marker that JLCPCB replaces with its order code (hidden under the XIAO).
+- **Silkscreen (back):** mirrored net labels beside each J4 pin (`+5V`, `C2`, `D2`, `GND`, `+5V`, `C1`, `D1`, `GND` from pin 8 down to pin 1), `CALLISTO` (large) over `MATCHSTICK` and `0x04`, `0x76656E Labs 2026`, and a solid 5 × 5 mm square centred under the XIAO, where JLCPCB prints its 2D serial-number barcode if you order it (choose 5 × 5 mm and "Specify Position"). The module hides it once soldered.
 
 ## Known issues and limitations
 
@@ -140,7 +148,8 @@ fp-lib-table               Project footprint libraries (point into libs/)
 libs/                      Project-local copies of the custom symbols and footprints
 docs/                      Research notes and design decisions
 docs/img/                  Source image for the silkscreen art
-scripts/                   Python scripts and steps to regenerate the silkscreen art
+scripts/                   Silkscreen-art generators (see scripts/README.md) and render_3d.sh
+.githooks/                 pre-commit hook: a PCB change must come with fresh 3D images
 LICENSE                    MIT
 ```
 
@@ -173,6 +182,23 @@ The same parts also live in the author's [outofjungle-kicad-library](https://git
 1. Clone this repository.
 2. Open `Matchstick-4.0.kicad_pro` in KiCad.
 3. Check with `kicad-cli sch erc` and `kicad-cli pcb drc --schematic-parity` (run Fill All Zones in the PCB editor first).
+
+## Contributing
+
+The README's 3D preview (`docs/img/3d-top.png`, `docs/img/3d-bottom.png`) must match the board. After **any** change to `Matchstick-4.0.kicad_pcb`:
+
+```sh
+scripts/render_3d.sh            # needs kicad-cli (KiCad 10)
+git add docs/img/3d-top.png docs/img/3d-bottom.png
+```
+
+A pre-commit hook enforces this: it rejects a commit that stages the PCB without both images. Enable it once per clone (git does not copy hooks automatically):
+
+```sh
+git config core.hooksPath .githooks
+```
+
+`git commit --no-verify` bypasses the hook, so use it only for a change that cannot affect the render.
 
 ## License
 

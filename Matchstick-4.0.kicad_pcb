@@ -13268,6 +13268,17 @@
 		)
 		(embedded_fonts no)
 	)
+	(gr_rect
+		(start 174.150457 102.510071)
+		(end 179.150457 107.510071)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "B.SilkS")
+		(uuid "709b0915-dc25-498a-b905-3bb81e61324d")
+	)
 	(gr_arc
 		(start 166.05 88.25)
 		(mid 166.26967 87.71967)
@@ -13351,18 +13362,6 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "f07a6a6d-c676-43cf-856c-2818724ddfdb")
-	)
-	(gr_text "JLCJLCJLCJLC"
-		(at 175.5 105 0)
-		(layer "B.SilkS")
-		(uuid "e1933d0e-0e12-4318-a817-2fbf7d916af6")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
 	)
 	(gr_text "+5V"
 		(at 204 92.26 0)
@@ -13460,8 +13459,32 @@
 			(justify mirror)
 		)
 	)
+	(gr_text "MATCHSTICK"
+		(at 169.9 91.94 0)
+		(layer "B.SilkS")
+		(uuid "1950cbed-364d-4c1f-b220-32feefdd0eec")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.17)
+			)
+			(justify right top mirror)
+		)
+	)
+	(gr_text "0x04"
+		(at 169.9 93.8 0)
+		(layer "B.SilkS")
+		(uuid "ee67b768-d144-4f6d-bbbb-8acd95ff119d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.17)
+			)
+			(justify right top mirror)
+		)
+	)
 	(gr_text "0x76656E Labs\n2026"
-		(at 167.4 118.3 0)
+		(at 169.9 118.3 0)
 		(layer "B.SilkS")
 		(uuid "ceeb521a-df16-4099-acc2-0069f9da6a77")
 		(effects
@@ -13472,16 +13495,16 @@
 			(justify right mirror)
 		)
 	)
-	(gr_text "MATCHSTICK\n0x04"
-		(at 167.4 90.9 0)
+	(gr_text "CALLISTO"
+		(at 169.9 88.6 0)
 		(layer "B.SilkS")
-		(uuid "5c953a00-6857-413a-ba44-c54a12f70000")
+		(uuid "e8931c16-a281-4449-b85e-a0957a30d82e")
 		(effects
 			(font
-				(size 1.5 1.5)
-				(thickness 0.25)
+				(size 2 2)
+				(thickness 0.33)
 			)
-			(justify right mirror)
+			(justify right top mirror)
 		)
 	)
 	(segment
