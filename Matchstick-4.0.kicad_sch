@@ -2352,6 +2352,105 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Mechanical:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(junction
 		(at 114.3 105.41)
@@ -2374,14 +2473,6 @@
 	(no_connect
 		(at 49.53 85.09)
 		(uuid "04414384-1bf9-45a6-b5d3-f5c2fe0a0ee6")
-	)
-	(no_connect
-		(at 49.53 82.55)
-		(uuid "7a4c58ad-4b30-4b78-aca5-ae99cf8149c6")
-	)
-	(no_connect
-		(at 49.53 80.01)
-		(uuid "adb59ba2-e5c5-49a1-8ec5-278ded6774bc")
 	)
 	(wire
 		(pts
@@ -2422,16 +2513,6 @@
 			(type default)
 		)
 		(uuid "15260264-442c-4d45-a636-45b99b818956")
-	)
-	(wire
-		(pts
-			(xy 49.53 72.39) (xy 44.45 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1a9f1395-93ce-4a34-ac1f-57713aabdbe4")
 	)
 	(wire
 		(pts
@@ -2592,16 +2673,6 @@
 			(type default)
 		)
 		(uuid "787ad734-bf47-415a-9410-0e91a89eb95d")
-	)
-	(wire
-		(pts
-			(xy 49.53 69.85) (xy 44.45 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7b99d8f3-dfab-4f2f-9bc7-5a3594500ea9")
 	)
 	(wire
 		(pts
@@ -2813,17 +2884,31 @@
 		)
 		(uuid "12aa9df7-d243-4476-a2b7-7ec9e7a1f66d")
 	)
-	(label "LED1"
+	(global_label "C1"
+		(shape input)
 		(at 87.63 82.55 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "269343aa-e058-411d-9e44-efaac4975575")
+		(uuid "4065f267-5f1a-45ff-84e5-eeb2197e2856")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 87.63 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
-	(label "SW1"
+	(label "SW2"
 		(at 87.63 80.01 0)
 		(effects
 			(font
@@ -2831,7 +2916,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "3ea262bb-77e6-4f69-8ff7-bda9687c94a7")
+		(uuid "ddffb56d-6693-43af-a2c6-0e36818094fc")
 	)
 	(global_label "D2"
 		(shape input)
@@ -2857,53 +2942,15 @@
 			)
 		)
 	)
-	(global_label "C2"
-		(shape input)
-		(at 44.45 72.39 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "0fc68ad1-134f-4b20-8653-7ee7abe3b2b7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 44.45 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "D2"
-		(shape input)
+	(label "SW1"
 		(at 44.45 77.47 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left bottom)
 		)
-		(uuid "13365248-241b-4741-8d12-098b1ea6064b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 44.45 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
+		(uuid "d727e38b-78a5-434e-84a2-abdcb20189ab")
 	)
 	(global_label "CLK2"
 		(shape input)
@@ -3169,30 +3216,6 @@
 			)
 		)
 	)
-	(global_label "C1"
-		(shape input)
-		(at 44.45 69.85 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "87dd428c-d27d-4c65-b6cb-59503f4575f7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 44.45 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "+5V"
 		(shape input)
 		(at 245.11 71.12 180)
@@ -3241,29 +3264,15 @@
 			)
 		)
 	)
-	(global_label "D1"
-		(shape input)
+	(label "LED1"
 		(at 44.45 74.93 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left bottom)
 		)
-		(uuid "c438f523-4499-4ec2-8e21-70474f024225")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 44.45 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
+		(uuid "ba1754c7-483f-4901-bc47-0b3d8abd6adb")
 	)
 	(global_label "C2"
 		(shape input)
@@ -5618,15 +5627,29 @@
 		)
 		(uuid "9623712d-9577-45d3-bf9a-04c6b21d3213")
 	)
-	(label "LED2"
+	(global_label "D1"
+		(shape input)
 		(at 87.63 85.09 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "bfb3019b-b102-4a35-b504-37e92cedefe6")
+		(uuid "66ae0408-223f-4d2e-83f4-1501250eae2e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 87.63 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -5638,7 +5661,7 @@
 		)
 		(uuid "e50efdb7-7e7d-4a79-895f-34c298b5adfd")
 	)
-	(label "SW2"
+	(label "LED2"
 		(at 87.63 77.47 0)
 		(effects
 			(font
@@ -5646,7 +5669,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d261cdcc-4dd1-4196-8fc8-e8b33268190b")
+		(uuid "20fb73f8-bb56-4832-994d-adadeb5e1ac7")
 	)
 	(wire
 		(pts
@@ -5728,7 +5751,6 @@
 		)
 		(uuid "8ba26d72-6611-4a9e-b675-a31554b375bd")
 	)
-	
 	(wire
 		(pts
 			(xy 114.3 105.41) (xy 114.3 120.65)
@@ -5760,6 +5782,228 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "42554f2b-9a3f-44c7-a9c9-decd5c28a593")
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 160 100 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "149de316-3d5b-456b-bffb-d81e9c057f92")
+		(property "Reference" "H1"
+			(at 160 94.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_M2"
+			(at 160 103.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2"
+			(at 160 100 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160 100 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 160 100 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "Matchstick-4.0"
+				(path "/45f94e20-d12c-4f88-9dfe-3e689874995f"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 160 115 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0b81efa6-e136-47e6-942e-01892c547e32")
+		(property "Reference" "H2"
+			(at 160 109.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_M2"
+			(at 160 118.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2"
+			(at 160 115 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160 115 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 160 115 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "Matchstick-4.0"
+				(path "/45f94e20-d12c-4f88-9dfe-3e689874995f"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+(no_connect
+		(at 49.53 69.85)
+		(uuid "a10231d5-ecde-428b-8621-6e366ae9d820")
+	)
+(no_connect
+		(at 49.53 72.39)
+		(uuid "74a331de-79a7-4a84-902b-630d356ad8da")
+	)
+(global_label "D2"
+		(shape input)
+		(at 44.45 80.01 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "07c4ee78-589b-46b2-9f97-6be38aa26a14")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 44.45 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+(wire
+		(pts
+			(xy 49.53 80.01) (xy 44.45 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b578945d-f306-4de3-9ca5-31c4e9994aeb")
+	)
+(global_label "C2"
+		(shape input)
+		(at 44.45 82.55 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "41567074-b408-4b9b-8016-80034c85f136")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 44.45 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+(wire
+		(pts
+			(xy 49.53 82.55) (xy 44.45 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ed1983d-2be1-42d2-8b39-9ca8f760e199")
 	)
 	(sheet_instances
 		(path "/"

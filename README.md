@@ -25,7 +25,7 @@ USB-C (on XIAO)
      |
  XIAO 5V pad --> +5V rail --> 74HCT125D (U2), 1000 uF bulk (C2), terminal block pins 4 and 8
      |
- XIAO GPIO D0-D3 (3.3 V) --> 74HCT125D --> terminal block CLK1/DATA1/CLK2/DATA2 (5 V)
+ XIAO GPIO D4, D5, D7, D8 (3.3 V) --> 74HCT125D --> terminal block CLK1/DATA1/CLK2/DATA2 (5 V)
  XIAO GPIO D7, D8       --> LED2, LED1
  XIAO GPIO D9, D10      <-- SW1, SW2 (to GND)
 ```
@@ -39,21 +39,21 @@ USB-C (on XIAO)
 
 ### XIAO ESP32-C6 pin usage (U1)
 
-Pad numbers follow Seeed's footprint: 1 to 7 down the left side, 8 to 14 up the right side. The XIAO labels (D0 to D10) are not GPIO numbers.
+Pad numbers follow Seeed's footprint: 1 to 7 along one edge (the top row on the PCB), 8 to 14 along the other (the bottom row). Each switch and LED cluster uses the two pins on its own side of the module. The XIAO labels (D0 to D10) are not GPIO numbers.
 
 | Pad | Label | GPIO | Net | Function |
 |----:|-------|------|-----|----------|
-| 1 | D0 | GPIO0 | C1 | Clock 1 out, to buffer input U2 pin 12 |
-| 2 | D1 | GPIO1 | C2 | Clock 2 out, to buffer input U2 pin 2 |
-| 3 | D2 | GPIO2 | D1 | Data 1 out, to buffer input U2 pin 9 |
-| 4 | D3 | GPIO21 | D2 | Data 2 out, to buffer input U2 pin 5 |
-| 5 | D4 | GPIO22 | n/c | Free (default I2C SDA) |
-| 6 | D5 | GPIO23 | n/c | Free (default I2C SCL) |
-| 7 | D6 | GPIO16 | n/c | Free (UART0 TX; may print boot messages) |
-| 8 | D7 | GPIO17 | LED2 | Status LED 2 (D2), active high |
-| 9 | D8 | GPIO19 | LED1 | Status LED 1 (D1), active high |
-| 10 | D9 | GPIO20 | SW1 | Button 1, active low |
-| 11 | D10 | GPIO18 | SW2 | Button 2, active low |
+| 1 | D0 | GPIO0 | n/c | Free |
+| 2 | D1 | GPIO1 | n/c | Free |
+| 3 | D2 | GPIO2 | LED1 | Status LED 1 (D1), active high. Top cluster |
+| 4 | D3 | GPIO21 | SW1 | Button 1, active low. Top cluster |
+| 5 | D4 | GPIO22 | D2 | Data 2 out, to buffer input U2 pin 5 |
+| 6 | D5 | GPIO23 | C2 | Clock 2 out, to buffer input U2 pin 2 |
+| 7 | D6 | GPIO16 | n/c | Free (UART0 TX; may print boot messages, so avoided for signals) |
+| 8 | D7 | GPIO17 | D1 | Data 1 out, to buffer input U2 pin 9 |
+| 9 | D8 | GPIO19 | C1 | Clock 1 out, to buffer input U2 pin 12 |
+| 10 | D9 | GPIO20 | SW2 | Button 2, active low. Bottom cluster |
+| 11 | D10 | GPIO18 | LED2 | Status LED 2 (D2), active high. Bottom cluster |
 | 12 | 3V3 | n/a | n/c | Unused (3.3 V output) |
 | 13 | GND | n/a | GND | Ground |
 | 14 | 5V | n/a | +5V | USB 5 V, feeds the +5V rail |
@@ -62,14 +62,14 @@ Pad numbers follow Seeed's footprint: 1 to 7 down the left side, 8 to 14 up the 
 
 ### Signal path: GPIO to terminal block
 
-The four GPIO outputs go through the four buffers of **U2 (74HCT125D)**, powered from 5 V. HCT inputs accept 3.3 V logic (V_IH of 2.0 V at 5 V supply) and drive 5 V outputs. The buffers' output-enable pins (1, 4, 10, 13) are tied to GND, so the buffers are always enabled.
+The four GPIO outputs (channel 2 from the top row, channel 1 from the bottom row, matching the halves of J4) go through the four buffers of **U2 (74HCT125D)**, powered from 5 V. HCT inputs accept 3.3 V logic (V_IH of 2.0 V at 5 V supply) and drive 5 V outputs. The buffers' output-enable pins (1, 4, 10, 13) are tied to GND, so the buffers are always enabled.
 
 | Signal | XIAO pad | U2 input | U2 output | Terminal block (J4) |
 |--------|----------|----------|-----------|---------------------|
-| Clock 1 (`C1`) | D0 | pin 12 | pin 11 | pin 3 (`CLK1`) |
-| Data 1 (`D1`) | D2 | pin 9 | pin 8 | pin 2 (`DATA1`) |
-| Clock 2 (`C2`) | D1 | pin 2 | pin 3 | pin 7 (`CLK2`) |
-| Data 2 (`D2`) | D3 | pin 5 | pin 6 | pin 6 (`DATA2`) |
+| Clock 1 (`C1`) | D8 (GPIO19) | pin 12 | pin 11 | pin 3 (`CLK1`) |
+| Data 1 (`D1`) | D7 (GPIO17) | pin 9 | pin 8 | pin 2 (`DATA1`) |
+| Clock 2 (`C2`) | D5 (GPIO23) | pin 2 | pin 3 | pin 7 (`CLK2`) |
+| Data 2 (`D2`) | D4 (GPIO22) | pin 5 | pin 6 | pin 6 (`DATA2`) |
 
 ### Terminal block (J4, 8 pins, 3.5 mm pitch)
 
@@ -90,10 +90,10 @@ Each channel (1 and 2) is a clock and data pair with its own +5V and GND: pins 1
 
 | Ref | Part | Pin | Behaviour |
 |-----|------|-----|-----------|
-| SW1 | SparkFun COM-08720 push button | D9 (GPIO20) | One side to GND. **No external pull-up**: firmware must enable the internal pull-up (`INPUT_PULLUP`) and debounce in software. |
-| SW2 | SparkFun COM-08720 push button | D10 (GPIO18) | Same as SW1. |
-| D1 + R1 | LED 0805 + 330 Ω | D8 (GPIO19) | GPIO drives the anode, cathode through R1 to GND: **drive high to light**. About 4 mA. |
-| D2 + R2 | LED 0805 + 330 Ω | D7 (GPIO17) | Same as D1. |
+| SW1 | SparkFun COM-08720 push button | D3 (GPIO21) | One side to GND. **No external pull-up**: firmware must enable the internal pull-up (`INPUT_PULLUP`) and debounce in software. |
+| SW2 | SparkFun COM-08720 push button | D9 (GPIO20) | Same as SW1. |
+| D1 + R1 | LED 0805 + 330 Ω | D2 (GPIO2) | GPIO drives the anode, cathode through R1 to GND: **drive high to light**. About 4 mA. |
+| D2 + R2 | LED 0805 + 330 Ω | D10 (GPIO18) | Same as D1. |
 
 On the XIAO module itself (not on any pad): the **K1 button resets** the chip (cannot be used for input), and the **K2 button (BOOT, GPIO9)** can be read as a user input after boot, but holding it low at reset or power-up enters serial download mode. The orange user LED (GPIO15) is also on the module. See [`docs/xiao-esp32c6.md`](docs/xiao-esp32c6.md).
 
@@ -109,18 +109,20 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 | R1, R2 | 330 Ω | `Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder` | 2 | LED current limiting |
 | C1 | 0.1 µF | `Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder` | 1 | U2 supply decoupling |
 | C2 | 1000 µF | `Capacitor_SMD:CP_Elec_10x10.5` | 1 | +5V bulk capacitor |
+| H1, H2 | MountingHole M2 | `MountingHole:MountingHole_2.2mm_M2` | 2 | Unplated 2.2 mm mounting holes, ungrounded |
 
 ### PCB
 
-- 2 layers, 1.6 mm, about 47 × 34 mm.
+- 2 layers, 1.6 mm, 40 × 34 mm.
 - **Back side (B.Cu):** U1 (XIAO), U2 (74HCT125D), C1, logo. **Front side (F.Cu):** J4, C2, SW1, SW2, D1, D2, R1, R2.
+- Two unplated M2 mounting holes (H1, H2) at x = 186.0 mm, centred between the left and right edges, mirrored top and bottom about the board's horizontal centre line. The pad rows of the XIAO run along the top and bottom of the board; the switch/LED clusters sit above and below C2.
 - U1's footprint carries an **antenna keepout** (no copper on any layer at the antenna end) and a **keepout under the module's bottom test pads** on its own side. See [`docs/xiao-esp32c6.md`](docs/xiao-esp32c6.md).
 - Planned: 5V traces from the XIAO pad to the terminal block at least 0.5 mm wide (1 mm preferred), with an equally wide ground return.
 
 ## Known issues and limitations (initial commit)
 
 - **PCB not routed**; DRC reports 20 unconnected items and some zone-clearance items that a zone refill (press **B** in the PCB editor) and routing should resolve. One starved-thermal warning on a terminal GND pad and one "extra footprint" warning for the board-only logo are expected.
-- The four buffer inputs (D0 to D3) float during reset and boot, so the lights may flicker briefly at power-up (same as 3.0). Four 10 kΩ pull-downs would fix it. See [`docs/gpio-boot-states.md`](docs/gpio-boot-states.md).
+- The four buffer inputs (D4, D5, D7, D8) float during reset and boot, so the lights may flicker briefly at power-up (same as 3.0). Four 10 kΩ pull-downs would fix it. See [`docs/gpio-boot-states.md`](docs/gpio-boot-states.md).
 - No fuse or current limit on the +5V terminal pins. A shorted wire loads the USB source directly.
 - C2 (1000 µF) exceeds the USB plug-in capacitance guideline.
 
