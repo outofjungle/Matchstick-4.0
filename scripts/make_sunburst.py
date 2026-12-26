@@ -60,8 +60,10 @@ ko = pcbnew.SHAPE_POLY_SET()
 cat = None; cat_sil = None
 for f in b.GetFootprints():
     name = str(f.GetFPID().GetLibItemName()).lower()
-    if "callisto" in name or "cat1" in name or "sunburst" in name:
-        if "sunburst" not in name: cat = f
+    if "starburst" in name or "sunburst" in name:    # the finished art itself: ignore it
+        continue
+    if "callisto" in name or "cat1" in name:         # the cat-only footprint (see scripts/README.md): its silhouette sets the gap
+        cat = f
         continue
     if f.GetLayer() != SIDE_CU:              # parts on the other side have nothing on this silk layer
         for p in f.Pads():

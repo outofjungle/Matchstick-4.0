@@ -5,7 +5,9 @@ Then build the footprint with trace_to_footprint.py (KiCad's python)."""
 import json, sys, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageChops
 rays_json, cat_png, out = sys.argv[1:4]
-d = json.load(open(rays_json)); el, et, er, eb = d["board"]; PPM = 80
+# RAYS.json may be "none" to trace the cat alone (used to make the temporary cat footprint make_sunburst.py needs)
+d = {"board": [166.05, 87.5, 206.0, 121.5], "polys": []} if rays_json == "none" else json.load(open(rays_json))
+el, et, er, eb = d["board"]; PPM = 80
 W, H = round((er - el) * PPM), round((eb - et) * PPM)
 px = lambda p: ((p[0] - el) * PPM, (p[1] - et) * PPM)
 SS = 2; big = Image.new("L", (W * SS, H * SS), 0); g = ImageDraw.Draw(big)
