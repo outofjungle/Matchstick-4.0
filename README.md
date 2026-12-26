@@ -25,9 +25,9 @@ USB-C (on XIAO)
      |
  XIAO 5V pad --> +5V rail --> 74HCT125D (U2), 1000 uF bulk (C2), terminal block pins 4 and 8
      |
- XIAO GPIO D4, D5, D7, D8 (3.3 V) --> 74HCT125D --> terminal block CLK1/DATA1/CLK2/DATA2 (5 V)
- XIAO GPIO D7, D8       --> LED2, LED1
- XIAO GPIO D9, D10      <-- SW1, SW2 (to GND)
+ XIAO GPIO D4, D5, D7, D8 (3.3 V) --> 74HCT125D --> terminal block DATA2/CLK2/DATA1/CLK1 (5 V)
+ XIAO GPIO D2, D10      --> LED1, LED2
+ XIAO GPIO D3, D9       <-- SW1, SW2 (to GND)
 ```
 
 ### Power
@@ -115,12 +115,13 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 
 - 2 layers, 1.6 mm, 40 × 34 mm.
 - **Back side (B.Cu):** U1 (XIAO), U2 (74HCT125D), C1. **Front side (F.Cu):** J4, C2, SW1, SW2, D1, D2, R1, R2.
-- Two unplated M2 mounting holes (H1, H2) at x = 186.0 mm, centred between the left and right edges, mirrored top and bottom about the board's horizontal centre line. The pad rows of the XIAO run along the top and bottom of the board; the switch/LED clusters sit above and below C2.
+- Two unplated M2 mounting holes (H1, H2) at x = 186.0 mm, centred between the left and right edges, at y = 90.7 and 118.3 mm (mirrored about the board's horizontal centre line at y = 104.5). The pad rows of the XIAO run along the top and bottom of the board; the switch/LED clusters sit above and below C2.
 - U1's footprint carries an **antenna keepout** (no copper on any layer at the antenna end) and a **keepout under the module's bottom test pads** on its own side. See [`docs/xiao-esp32c6.md`](docs/xiao-esp32c6.md).
-- Routed: the +5V trunk is 2.0 mm wide (0.8 mm for the branch to U2/C1); signals are 0.4 mm; vias are 0.8/0.4 mm (1.2/0.6 mm for +5V). Ground is a copper pour on both layers, stitched with vias.
+- Routed: the +5V trunk is 2.0 mm wide (0.8 mm for the branch to U2/C1); signals are 0.4 mm; vias are 0.8/0.4 mm (1.2/0.6 mm for +5V). Ground is a copper pour on both layers, stitched with 17 vias.
 - **Silkscreen art (front):** footprint `Logo:callisto-starburst` is a halftone cat with a wavy starburst radiating from its nose across the whole board, with a 1 mm gap around the cat. Every dot, hole and gap is at least 0.2 mm so JLCPCB and PCBWay can print it. The generator scripts are in [`scripts/`](scripts/) (the source photo is not in the repo). Part labels and outlines print on top of the art.
+- **Silkscreen (back):** mirrored net labels beside each J4 pin (`+5V`, `C2`, `D2`, `GND`, `+5V`, `C1`, `D1`, `GND` from pin 8 down to pin 1), `MATCHSTICK 0x04`, `0x76656E Labs 2026`, and a `JLCJLCJLCJLC` marker that JLCPCB replaces with its order code (hidden under the XIAO).
 
-## Known issues and limitations (initial commit)
+## Known issues and limitations
 
 - **Needs a GUI review before fabrication:** silkscreen over pads, pour fragments and the 3D view. The route is described in [`docs/routing.md`](docs/routing.md).
 - The four buffer inputs (D4, D5, D7, D8) float during reset and boot, so the lights may flicker briefly at power-up (same as 3.0). Four 10 kΩ pull-downs would fix it. See [`docs/gpio-boot-states.md`](docs/gpio-boot-states.md).
