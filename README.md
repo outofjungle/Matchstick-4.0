@@ -6,7 +6,7 @@ Matchstick 4.0 is the successor to Matchstick 3.0, which used an M5Stack StampS3
 
 ## Status
 
-**Initial commit, work in progress.** The schematic is complete and ERC is clean. The PCB has the parts placed but is **not routed** (20 unconnected items at this commit), and DRC still reports placement and copper-pour items to be cleaned up. Nothing has been fabricated.
+**Work in progress.** The schematic is complete (ERC clean) and the PCB is placed and fully routed (DRC with schematic parity: 0 violations, 0 unconnected). It still needs a GUI review (silkscreen, pours, 3D view) before fabrication. Nothing has been fabricated.
 
 | Step | State |
 |------|-------|
@@ -14,9 +14,9 @@ Matchstick 4.0 is the successor to Matchstick 3.0, which used an M5Stack StampS3
 | Research and pin mapping (`docs/`) | done |
 | XIAO ESP32-C6 symbol and footprint | done (`libs/`, also in `outofjungle-kicad-library`) |
 | Schematic | done, ERC 0 violations |
-| PCB placement | in progress |
-| PCB routing | not started |
-| Fabrication files | not started |
+| PCB placement | done |
+| PCB routing | done, DRC clean (see [`docs/routing.md`](docs/routing.md)) |
+| GUI review and fabrication files | not started |
 
 ## Hardware overview
 
@@ -117,11 +117,11 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 - **Back side (B.Cu):** U1 (XIAO), U2 (74HCT125D), C1, logo. **Front side (F.Cu):** J4, C2, SW1, SW2, D1, D2, R1, R2.
 - Two unplated M2 mounting holes (H1, H2) at x = 186.0 mm, centred between the left and right edges, mirrored top and bottom about the board's horizontal centre line. The pad rows of the XIAO run along the top and bottom of the board; the switch/LED clusters sit above and below C2.
 - U1's footprint carries an **antenna keepout** (no copper on any layer at the antenna end) and a **keepout under the module's bottom test pads** on its own side. See [`docs/xiao-esp32c6.md`](docs/xiao-esp32c6.md).
-- Planned: 5V traces from the XIAO pad to the terminal block at least 0.5 mm wide (1 mm preferred), with an equally wide ground return.
+- Routed: the +5V path from the XIAO pad to the terminal block is 1.0 mm wide (2.0 mm at J4); signals are 0.4 mm; vias are 0.8/0.4 mm. Ground is a copper pour on both layers.
 
 ## Known issues and limitations (initial commit)
 
-- **PCB not routed**; DRC reports 20 unconnected items and some zone-clearance items that a zone refill (press **B** in the PCB editor) and routing should resolve. One starved-thermal warning on a terminal GND pad and one "extra footprint" warning for the board-only logo are expected.
+- **Needs a GUI review before fabrication:** silkscreen over pads, pour fragments and the 3D view. The route is described in [`docs/routing.md`](docs/routing.md).
 - The four buffer inputs (D4, D5, D7, D8) float during reset and boot, so the lights may flicker briefly at power-up (same as 3.0). Four 10 kΩ pull-downs would fix it. See [`docs/gpio-boot-states.md`](docs/gpio-boot-states.md).
 - No fuse or current limit on the +5V terminal pins. A shorted wire loads the USB source directly.
 - C2 (1000 µF) exceeds the USB plug-in capacitance guideline.
@@ -145,6 +145,7 @@ LICENSE                    MIT
 | [`docs/xiao-esp32c6.md`](docs/xiao-esp32c6.md) | XIAO ESP32-C6 research: pinout, special pins, mechanical, sources |
 | [`docs/pin-mapping.md`](docs/pin-mapping.md) | Matchstick 3.0 (StampS3) to 4.0 (XIAO) mapping and the changes from 3.0 |
 | [`docs/xiao-power-path.md`](docs/xiao-power-path.md) | How much current the XIAO's 5V pad can pass |
+| [`docs/routing.md`](docs/routing.md) | PCB routing constraints, widths and the route summary |
 | [`docs/gpio-boot-states.md`](docs/gpio-boot-states.md) | GPIO reset and boot behaviour of the pins in use |
 
 ## Building
