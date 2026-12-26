@@ -131,7 +131,8 @@
 		(property "Reference" "H2"
 			(at 0 -3.15 0)
 			(layer "F.SilkS")
-			(uuid "9ac1c31e-9241-4a7d-a4d7-0733758d5f61")
+			(hide yes)
+			(uuid "81680d82-f93b-482b-9f76-e6bc253d6b3a")
 			(effects
 				(font
 					(size 1 1)
@@ -142,7 +143,7 @@
 		(property "Value" "MountingHole_M2"
 			(at 0 3.15 0)
 			(layer "F.Fab")
-			(uuid "65c18e07-f594-4a85-9104-2395e99fc3b1")
+			(uuid "b919c678-a841-4f57-9009-85f3840924b4")
 			(effects
 				(font
 					(size 1 1)
@@ -154,7 +155,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "642ecfe5-ae73-4e8f-9780-f9e446162cf3")
+			(uuid "f33daacd-e2ed-482c-8e58-0319d8783dd4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -165,7 +166,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "18499939-b0bb-47ed-8634-fe84d881d352")
+			(uuid "301309f2-4c87-4f4d-92d4-04265aefec83")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -236,7 +237,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
 		(property "Reference" "R1"
-			(at -2.8 0 270)
+			(at 1.5 -1.750002 0)
 			(layer "F.SilkS")
 			(uuid "92809b81-9706-4e05-b9fd-7c913d30585e")
 			(effects
@@ -384,7 +385,7 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R2"
-			(at 0 -1.65 0)
+			(at 3 1.250001 0)
 			(layer "F.SilkS")
 			(uuid "3dbb3a43-2e51-4e67-9f47-59befe7f8fe4")
 			(effects
@@ -1131,7 +1132,7 @@
 		(descr "SMD capacitor, aluminum electrolytic, Vishay 1010, 10.0x10.5mm, http://www.vishay.com/docs/28395/150crz.pdf")
 		(tags "capacitor electrolytic")
 		(property "Reference" "C2"
-			(at -1.99 6.7 0)
+			(at 4.21 -4.51 0)
 			(layer "F.SilkS")
 			(uuid "a20febc6-39b2-4dea-9c9a-b43aa7523516")
 			(effects
@@ -1562,6 +1563,7 @@
 		)
 	)
 	(footprint "callisto-starburst"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "bf032ef0-5c99-451d-a58f-c56db9eaaee3")
 		(at 186.025 104.5)
@@ -11298,7 +11300,7 @@
 		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "LED handsolder")
 		(property "Reference" "D1"
-			(at -2.845 0.095 270)
+			(at -0.755 -1.705001 0)
 			(layer "F.SilkS")
 			(uuid "3471623e-03be-4d2d-bbe9-f1f2f25195a6")
 			(effects
@@ -11510,9 +11512,9 @@
 		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "LED handsolder")
 		(property "Reference" "D2"
-			(at 0 -1.65 0)
+			(at 1.245 -1.795 0)
 			(layer "F.SilkS")
-			(uuid "a4995b16-a66c-45da-83dd-3cf3a8d9ed62")
+			(uuid "38b92dd4-b5f1-4404-9457-f98e4d58a4a4")
 			(effects
 				(font
 					(size 1 1)
@@ -11523,7 +11525,7 @@
 		(property "Value" "LED"
 			(at 0 1.65 0)
 			(layer "F.Fab")
-			(uuid "13aa8d68-b756-427a-a6a7-d007f42210e9")
+			(uuid "0be94f6a-f92b-491f-9e02-baebd6a5bf12")
 			(effects
 				(font
 					(size 1 1)
@@ -11535,7 +11537,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "4791eb5b-3ed5-41b8-963f-a8d210d9aa2f")
+			(uuid "9f78d3c2-0250-4ed8-b757-d2b3921ccc57")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11546,7 +11548,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "72ed7f78-4857-4fca-8861-376bae5a6fc2")
+			(uuid "2e917b29-e594-4b96-b328-2eb4f091fddc")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11941,7 +11943,8 @@
 		(property "Reference" "H1"
 			(at 0 -3.15 0)
 			(layer "F.SilkS")
-			(uuid "15ccdef9-a720-46ca-85fc-6b9f62370022")
+			(hide yes)
+			(uuid "8ee63922-1175-46df-882c-cf26a7abaa55")
 			(effects
 				(font
 					(size 1 1)
@@ -11952,7 +11955,7 @@
 		(property "Value" "MountingHole_M2"
 			(at 0 3.15 0)
 			(layer "F.Fab")
-			(uuid "54c565f9-b486-4bfb-92e0-a3c4c8b2bbef")
+			(uuid "f867eef8-f2bc-4f53-b05c-7f33bebbc7d2")
 			(effects
 				(font
 					(size 1 1)
@@ -11964,7 +11967,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "18f546df-0837-4538-a9aa-42d35e29d695")
+			(uuid "77c9ecd3-3332-4992-9255-dc948f098e4e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11975,7 +11978,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "54684de7-f8c9-43bd-b735-30c67d6443c0")
+			(uuid "421ecca9-3f90-4b0e-a1ed-e001d01f592c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12046,16 +12049,15 @@
 		(descr "Mini Pushbutton Switch - SMD, https://www.sparkfun.com/products/8720")
 		(tags "Pushbutton Switch COM-08720")
 		(property "Reference" "SW2"
-			(at 0 0 90)
+			(at -0.61 -1.9 0)
 			(unlocked yes)
-			(layer "B.SilkS")
+			(layer "F.SilkS")
 			(uuid "cebcde94-6063-4348-bf46-4745ae720dfe")
 			(effects
 				(font
 					(size 1 1)
 					(thickness 0.15)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "SparkFun_COM-08720"
@@ -13349,6 +13351,138 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "f07a6a6d-c676-43cf-856c-2818724ddfdb")
+	)
+	(gr_text "JLCJLCJLCJLC"
+		(at 175.5 105 0)
+		(layer "B.SilkS")
+		(uuid "e1933d0e-0e12-4318-a817-2fbf7d916af6")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "+5V"
+		(at 204 92.26 0)
+		(layer "B.SilkS")
+		(uuid "e36caef5-6101-4876-a542-3be4d4219b64")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "C2"
+		(at 204 95.76 0)
+		(layer "B.SilkS")
+		(uuid "ea653f1a-ed6f-4420-a1ee-2b4646997762")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "D2"
+		(at 204 99.26 0)
+		(layer "B.SilkS")
+		(uuid "57d7eaa2-420c-4103-9074-5f0d93477cfd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "GND"
+		(at 204 102.76 0)
+		(layer "B.SilkS")
+		(uuid "3d3de2d3-b9ea-4260-b900-b59db482ba04")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "+5V"
+		(at 204 106.26 0)
+		(layer "B.SilkS")
+		(uuid "93a2a8ca-08c0-43bd-acb7-d650f140856b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "C1"
+		(at 204 109.76 0)
+		(layer "B.SilkS")
+		(uuid "5b31d371-a149-48c1-b70f-8f8738784960")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "D1"
+		(at 204 113.26 0)
+		(layer "B.SilkS")
+		(uuid "fef3e5e0-7b12-4809-9474-a81d69e7b198")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "GND"
+		(at 204 116.76 0)
+		(layer "B.SilkS")
+		(uuid "2e20e2ad-b6f1-40ce-9300-e8a239c61b91")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "0x76656E Labs\n2026"
+		(at 167.4 118.3 0)
+		(layer "B.SilkS")
+		(uuid "ceeb521a-df16-4099-acc2-0069f9da6a77")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.17)
+			)
+			(justify right mirror)
+		)
+	)
+	(gr_text "MATCHSTICK\n0x04"
+		(at 167.4 90.9 0)
+		(layer "B.SilkS")
+		(uuid "5c953a00-6857-413a-ba44-c54a12f70000")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+			(justify right mirror)
+		)
 	)
 	(segment
 		(start 172.5 98.5)
