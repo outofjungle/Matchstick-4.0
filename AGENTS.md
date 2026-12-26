@@ -1,0 +1,69 @@
+# AGENTS.md
+
+Instructions for AI agents (and humans) working on Matchstick 4.0. The README describes the board; this file says how to work on it.
+
+## Project in one paragraph
+
+Matchstick 4.0 is a 2-layer, 40 x 34 mm KiCad 10 board. A Seeed XIAO ESP32-C6 (castellated SMD module, on the back) drives a 74HCT125D quad buffer that level-shifts four signals (two clock/data pairs) from 3.3 V to 5 V onto an 8-pin screw terminal (J4). It has two buttons and two LEDs. USB-C on the XIAO is the only power input. It succeeds [Matchstick 3.0](https://github.com/outofjungle/Matchstick-3.0) (M5Stack StampS3 and barrel jack). The project is MIT licensed and is at the "needs GUI review before fabrication" stage; nothing has been fabricated.
+
+## Rules
+
+1. **KiCad best practice over legacy.** Do not preserve Matchstick 3.0 flaws for fidelity (missing library tables, symbol/library mismatches, missing no-connect flags). Record deviations from 3.0 in `docs/pin-mapping.md`.
+2. **Keep ERC and DRC clean.** After any change run:
+   ```sh
+   K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli   # macOS path; kicad-cli is not on PATH
+   $K sch erc Matchstick-4.0.kicad_sch
+   $K pcb drc --schematic-parity --severity-all Matchstick-4.0.kicad_pcb   # fill all zones in the GUI first
+   ```
+   Expected: 0 violations, 0 unconnected, 0 parity issues. Do not loosen rule severities in `Matchstick-4.0.kicad_pro` to get a pass.
+3. **Keep `Matchstick-4.0.kicad_pcb` and the rendered images in sync, always.** `docs/img/3d-top.png` and `docs/img/3d-bottom.png` must show the current board. After *any* edit to the PCB (including one made by a script), run `scripts/render_3d.sh` yourself, look at the new images to confirm they render correctly, and stage both images in the same commit as the PCB. Never commit a PCB change with stale images, and never regenerate images without the PCB they belong to. The pre-commit hook (enable once per clone: `git config core.hooksPath .githooks`) rejects a commit that stages the PCB without both images, but it cannot tell whether they are fresh, so the agent is responsible for rendering. Do not use `--no-verify` to get past it.
+4. **Docs follow the design.** When a pin, net, part, width or decision changes, update every doc that states it: `README.md` (pin table, BOM, PCB section, known issues), `docs/pin-mapping.md`, `docs/routing.md`, `docs/gpio-boot-states.md`, `docs/xiao-power-path.md`. Docs date their decisions (YYYY-MM-DD).
+5. **`docs/design-review.md` is the open-improvements backlog.** When a change addresses an item, delete that item from the file in the same commit. If an item is consciously rejected, delete it and record the reason in the relevant doc. Do not mark items done or keep a history there; git has the history. New findings from a review are added with an ID, priority and a concrete fix.
+6. **Do not edit KiCad files while KiCad has the project open.** Close it or reload afterwards. Prefer `kicad-cli` and KiCad's Python (`pcbnew`) over hand-editing s-expressions. Do not hand-edit the generated silkscreen footprint `libs/Logo.pretty/callisto-starburst.kicad_mod`; regenerate it (below).
+7. **Libraries are project-local.** Custom symbols and footprints live in `libs/` and are referenced via `${KIPRJMOD}/libs/...` in `sym-lib-table` and `fp-lib-table`. The master copy of new parts is the author's [outofjungle-kicad-library](https://github.com/outofjungle/outofjungle-kicad-library); `libs/` is a snapshot. Do not rely on global library tables.
+8. **Self-contained docs.** Every reference must resolve from GitHub: a file in this repo or an http(s) link. Do not mention local paths, private or unlinked repos, or past conversations. Link an external project at its first mention in a file.
+9. **Privacy.** Do not put personal details in requests to outside services.
+
+## Design constraints to respect
+
+**Power**
+- Everything runs from the XIAO's USB-C through its 5V pad (raw VBUS, no fuse, no diode, no reverse protection). Budget about 0.5 A total; the radio uses part of it. See `docs/xiao-power-path.md`.
+- Decided 2026-12-25: no resettable fuse; C2 stays 1000 uF for this transitional revision; a separate supply for larger loads is deferred. Revisit candidates are listed in `docs/design-review.md`.
+- +5V trunk is net class `Power 2`: 2.0 mm track, 1.2/0.6 mm vias. GND is class `Power`: 1.0 mm.
+
+**Pins** (full table in the README and `docs/pin-mapping.md`)
+- Buffer inputs: D4 (GPIO22) to U2 pin 5 (net D2), D5 (GPIO23) to pin 2 (C2), D7 (GPIO17) to pin 9 (D1), D8 (GPIO19) to pin 12 (C1). LEDs on D2 (GPIO2) and D10 (GPIO18), active high. Buttons on D3 (GPIO21) and D9 (GPIO20), active low with internal pull-ups and software debounce.
+- Unused and marked no-connect: D0, D1, D6 (GPIO16, UART0 TX, kept clear of signals) and 3V3.
+- Do not use GPIO3, GPIO14, GPIO15, GPIO9 or the JTAG/strapping pins (GPIO4 to 9). They are not on the edge pads anyway. Details: `docs/xiao-esp32c6.md`.
+- **The net names `C1`, `C2`, `D1`, `D2` are signals (clock/data), not the parts C1, C2, D1, D2.** Take care when searching or renaming.
+
+**Mechanical and layout**
+- Board outline x 166.05..206.0, y 87.5..121.5 mm (centre 186.025, 104.5). Edge strips y 87.5..89.0 and 120.0..121.5 carry no tracks, vias or pads.
+- XIAO (U1) is on B.Cu, rotated -90, USB-C end at the left edge, antenna at the right. **Antenna keepout** x 185.35..189.15, y 95.6..114.4, no copper on any layer. **Under-module keepout** on B.Cu, x 166.85..183.75, y 102.4..107.6 (no tracks, vias or pour); this is in the U1 footprint.
+- Signals from the XIAO to U2 and J4 pass through the top neck (y 89..95.6) or bottom neck (y 114.4..120). Mounting holes H1/H2 (x 186.025, y 90.7 and 118.3) narrow those necks. Full constraint list and route: `docs/routing.md`.
+- Front: J4, C2, SW1, SW2, D1, D2, R1, R2. Back: U1, U2, C1.
+- Do not add copper or vias in a keepout to fix a DRC or routing problem; re-route instead.
+
+**Fabrication limits** (`Matchstick-4.0.kicad_dru`): tracks at least 0.127 mm, clearance 0.2 mm, vias at least 0.5 mm pad / 0.3 mm drill (design uses 0.8/0.4), trace to edge 0.3 mm, silkscreen text at least 0.8 mm high and 0.15 mm thick, pad-to-silk 0.15 mm. All vias are tented on both sides. Silkscreen art features are at least 0.2 mm.
+
+## Silkscreen art
+
+The front art is the generated footprint `Logo:callisto-starburst` (halftone cat plus starburst) placed at X 186.025, Y 104.5, front side, rotation 0, reference hidden, board-only. Regenerate only if the art, board outline or pad positions change; the recipe and the fixed constants are in `scripts/README.md`. The scripts need two Pythons: a normal venv (`scripts/requirements.txt`) and KiCad's bundled Python (`pcbnew`). Back-side labels and text are plain KiCad text, not generated. A solid 5 x 5 mm square on the back under the XIAO is reserved for JLCPCB's serial-number barcode; do not put other silk there.
+
+## Repository map
+
+```
+Matchstick-4.0.kicad_pro / .kicad_sch / .kicad_pcb / .kicad_dru   KiCad project
+sym-lib-table, fp-lib-table                                      project libraries (-> libs/)
+libs/                 Seeed (XIAO), Custom (74HCT125D), SparkFun (button), Logo (silk art)
+docs/                 research and decisions; design-review.md is the improvement backlog
+docs/img/             3D previews (must match the board), source photo for the art
+scripts/              silkscreen-art generators, render_3d.sh
+.githooks/pre-commit  3D-preview check
+```
+
+Ignore `Matchstick-4.0-backups/`, `.obsidian/` and `.DS_Store` (local, not part of the design).
+
+## Commits
+
+Commit only when asked. Keep a change and its doc, preview-image and `design-review.md` updates in the same commit.

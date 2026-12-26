@@ -1,8 +1,8 @@
-# Pin mapping: StampS3 (3.0) to XIAO ESP32-C6 (4.0)
+# Pin mapping: StampS3 ([Matchstick 3.0](https://github.com/outofjungle/Matchstick-3.0)) to XIAO ESP32-C6 (4.0)
 
 ## What 3.0 connects to the module (U1)
 
-Taken from the netlist of the 3.0 copy.
+Taken from the netlist of Matchstick 3.0.
 
 | Net | StampS3 pad | StampS3 pin | Other end | Function |
 |-----|------------:|-------------|-----------|----------|

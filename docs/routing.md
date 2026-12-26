@@ -19,7 +19,7 @@ First full route of Matchstick 4.0, drawn by script and checked with `kicad-cli 
 | +5V trunk | 2.0 mm (net class `Power 2`); 0.8 mm branch to U2 and C1, 0.5 mm last link to U2 pin 14 |
 | Signals | 0.4 mm |
 | Vias | 0.8 mm pad, 0.4 mm drill (the custom DRC rules need at least 0.5 mm and 0.3 mm); two larger vias (1.2 mm pad, 0.6 mm drill) in parallel on the +5V crossing at C2 and one on the U2/C1 branch; 17 GND stitching vias, 0.8/0.4 (one 0.6/0.3 where space is tight) |
-| Net classes | Stale 3.0 net names replaced in the patterns (`/LED1`, `/LED2`, `/SW1`, `/SW2`); via size 0.8/0.4 in all classes except `Power 2` (+5V: 2.0 mm track, 1.2/0.6 via); Power (GND) track width 1.0 mm |
+| Net classes | Net-class patterns use the current net names (`/LED1`, `/LED2`, `/SW1`, `/SW2`); via size 0.8/0.4 in all classes except `Power 2` (+5V: 2.0 mm track, 1.2/0.6 via); Power (GND) track width 1.0 mm |
 
 ## Route summary
 
@@ -29,7 +29,7 @@ First full route of Matchstick 4.0, drawn by script and checked with `kicad-cli 
 - **CLK1, DATA1, CLK2, DATA2:** short B.Cu stubs from the U2 output pins to vias, then F.Cu to J4 pins 3, 2, 7 and 6.
 - **LED1, LED2, SW1, SW2:** one via each between the XIAO's B.Cu pad and the F.Cu part. The two signal pads of each switch are joined by a short F.Cu track (KiCad does not treat same-number pads of this footprint as connected).
 - **LED series resistor:** R1/D1 and R2/D2 are joined by a short F.Cu track routed around the LED's other pad.
-- **GND:** F.Cu and B.Cu pours (one F+B zone; a redundant F.Cu-only zone left over from 3.0 was deleted). Three small B.Cu pour pieces around U2 were cut off by the signal tracks, so GND vias were added there. U2's GND pads use solid zone connection (no thermal reliefs) because the thermal spokes were starved in the tight pin area.
+- **GND:** F.Cu and B.Cu pours (one F+B zone). Three small B.Cu pour pieces around U2 were cut off by the signal tracks, so GND vias were added there. U2's GND pads use solid zone connection (no thermal reliefs) because the thermal spokes were starved in the tight pin area.
 
 ## Not done
 

@@ -280,7 +280,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "4.0-ref"
+      "sch_revision": "4.0"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -527,13 +527,8 @@
     }
   },
   "libraries": {
-    "pinned_footprint_libs": [
-      "M5Stack_SMD",
-      "Connector_Custom"
-    ],
-    "pinned_symbol_libs": [
-      "74xx_custom"
-    ]
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
   },
   "meta": {
     "filename": "Matchstick-4.0.kicad_pro",

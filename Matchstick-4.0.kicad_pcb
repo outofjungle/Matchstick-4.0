@@ -10,7 +10,7 @@
 	(title_block
 		(title "Matchstick 4.0")
 		(date "2026-12-23")
-		(rev "4.0-ref")
+		(rev "4.0")
 		(company "0x76656E Labs")
 	)
 	(layers

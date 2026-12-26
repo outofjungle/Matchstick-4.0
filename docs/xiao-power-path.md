@@ -65,7 +65,7 @@ On a standard 500 mA USB port, that leaves roughly **150–250 mA for the lights
 Decisions made 2026-12-25:
 
 1. **Resettable fuse: not used.** The board relies on the USB source's own protection.
-2. **C2 stays 1000 µF** for this transitional revision. The user has the parts on hand, and Matchstick 3.0 ran fine from USB through the M5StampS3 with the same capacitor. Known risk: plug-in inrush exceeds the USB guideline of about 10 µF, so some hosts may brown out or shut the port. Revisit (about 100 µF or a soft-start) in a later hardware revision.
+2. **C2 stays 1000 µF** for this transitional revision. The parts are on hand, and the same capacitor has worked when powered from USB on an earlier design. Known risk: plug-in inrush exceeds the USB guideline of about 10 µF, so some hosts may brown out or shut the port. Revisit (about 100 µF or a soft-start) in a later hardware revision.
 3. **PCB traces from the XIAO 5V pad to J4:** at least 0.5 mm wide (1 mm preferred), with an equally wide GND return. Applies when the PCB is reworked.
 4. **Separate supply for larger loads:** deferred to a future hardware revision.
 

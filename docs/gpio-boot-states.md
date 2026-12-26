@@ -28,4 +28,4 @@ IE = input enabled, WPU = internal weak pull-up enabled. "At reset" is while the
 
 ## Decision (2026-12-25)
 
-Keep the current pin assignment and add no pull-downs. The buffer inputs (originally D0 to D3, now D4, D5, D7 and D8 after the 2026-12-25 regrouping) float at boot, except D7 (GPIO17), which has a weak pull-up after reset, as they did in Matchstick 3.0, so the lights on J4 may flicker briefly at power-up. Revisit with four 10 kΩ pull-downs in a later hardware revision if it proves to be a problem.
+Keep the current pin assignment and add no pull-downs. The buffer inputs (originally D0 to D3, now D4, D5, D7 and D8 after the 2026-12-25 regrouping) float at boot, except D7 (GPIO17), which has a weak pull-up after reset, so the lights on J4 may flicker briefly at power-up. Revisit with four 10 kΩ pull-downs in a later hardware revision if it proves to be a problem.

@@ -2,7 +2,7 @@
 
 A small USB-C powered controller board for driving addressable LED lighting. A Seeed Studio **XIAO ESP32-C6** (Wi-Fi 6, Bluetooth 5 LE, Thread/Zigbee) generates the signals, a **74HCT125D** quad buffer level-shifts them from 3.3 V to 5 V, and an **8-pin screw terminal** connects them to the lights. Two push buttons and two status LEDs are on the board.
 
-Matchstick 4.0 is the successor to Matchstick 3.0, which used an M5Stack StampS3 and a barrel jack. The XIAO replaces the StampS3 and its USB-C replaces the barrel jack as the only power input.
+Matchstick 4.0 is the successor to [Matchstick 3.0](https://github.com/outofjungle/Matchstick-3.0), which used an M5Stack StampS3 and a barrel jack. The XIAO replaces the StampS3 and its USB-C replaces the barrel jack as the only power input.
 
 ## Preview
 
@@ -18,9 +18,8 @@ Matchstick 4.0 is the successor to Matchstick 3.0, which used an M5Stack StampS3
 
 | Step | State |
 |------|-------|
-| Reference copy of 3.0 | done |
 | Research and pin mapping (`docs/`) | done |
-| XIAO ESP32-C6 symbol and footprint | done (`libs/`, also in `outofjungle-kicad-library`) |
+| XIAO ESP32-C6 symbol and footprint | done (`libs/`, also in [outofjungle-kicad-library](https://github.com/outofjungle/outofjungle-kicad-library)) |
 | Schematic | done, ERC 0 violations |
 | PCB placement | done |
 | PCB routing | done, DRC clean (see [`docs/routing.md`](docs/routing.md)) |
@@ -66,7 +65,7 @@ Pad numbers follow Seeed's footprint: 1 to 7 along one edge (the top row on the 
 | 13 | GND | n/a | GND | Ground |
 | 14 | 5V | n/a | +5V | USB 5 V, feeds the +5V rail |
 
-**The net names `C1`, `C2`, `D1` and `D2` are signals (clock 1, clock 2, data 1, data 2) and are not the parts C1, C2, D1 and D2.** This is inherited from 3.0 and may be renamed later.
+**The net names `C1`, `C2`, `D1` and `D2` are signals (clock 1, clock 2, data 1, data 2) and are not the parts C1, C2, D1 and D2.** They may be renamed later.
 
 ### Signal path: GPIO to terminal block
 
@@ -129,13 +128,6 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 - **Silkscreen art (front):** footprint `Logo:callisto-starburst` is a halftone cat with a wavy starburst radiating from its nose across the whole board, with a 1 mm gap around the cat. Every dot, hole and gap is at least 0.2 mm so JLCPCB and PCBWay can print it. The source photo is [`docs/img/callisto.png`](docs/img/callisto.png) and the steps to regenerate the footprint are in [`scripts/README.md`](scripts/README.md). Part labels and outlines print on top of the art.
 - **Silkscreen (back):** mirrored net labels beside each J4 pin (`+5V`, `C2`, `D2`, `GND`, `+5V`, `C1`, `D1`, `GND` from pin 8 down to pin 1), `CALLISTO` (large) over `MATCHSTICK` and `0x04`, `0x76656E Labs 2026`, and a solid 5 × 5 mm square centred under the XIAO, where JLCPCB prints its 2D serial-number barcode if you order it (choose 5 × 5 mm and "Specify Position"). The module hides it once soldered.
 
-## Known issues and limitations
-
-- **Needs a GUI review before fabrication:** silkscreen over pads, pour fragments and the 3D view. The route is described in [`docs/routing.md`](docs/routing.md).
-- The four buffer inputs (D4, D5, D7, D8) float during reset and boot, so the lights may flicker briefly at power-up (same as 3.0). Four 10 kΩ pull-downs would fix it. See [`docs/gpio-boot-states.md`](docs/gpio-boot-states.md).
-- No fuse or current limit on the +5V terminal pins. A shorted wire loads the USB source directly.
-- C2 (1000 µF) exceeds the USB plug-in capacitance guideline.
-
 ## Repository layout
 
 ```
@@ -160,6 +152,7 @@ LICENSE                    MIT
 | [`docs/xiao-power-path.md`](docs/xiao-power-path.md) | How much current the XIAO's 5V pad can pass |
 | [`docs/routing.md`](docs/routing.md) | PCB routing constraints, widths and the route summary |
 | [`docs/gpio-boot-states.md`](docs/gpio-boot-states.md) | GPIO reset and boot behaviour of the pins in use |
+| [`docs/design-review.md`](docs/design-review.md) | Open improvements from an outside design review (backlog) |
 
 ## Building
 
@@ -185,20 +178,7 @@ The same parts also live in the author's [outofjungle-kicad-library](https://git
 
 ## Contributing
 
-The README's 3D preview (`docs/img/3d-top.png`, `docs/img/3d-bottom.png`) must match the board. After **any** change to `Matchstick-4.0.kicad_pcb`:
-
-```sh
-scripts/render_3d.sh            # needs kicad-cli (KiCad 10)
-git add docs/img/3d-top.png docs/img/3d-bottom.png
-```
-
-A pre-commit hook enforces this: it rejects a commit that stages the PCB without both images. Enable it once per clone (git does not copy hooks automatically):
-
-```sh
-git config core.hooksPath .githooks
-```
-
-`git commit --no-verify` bypasses the hook, so use it only for a change that cannot affect the render.
+Working rules (ERC/DRC checks, the required 3D preview images and the pre-commit hook, doc upkeep) are in [`AGENTS.md`](AGENTS.md). Open improvement ideas for this and future revisions are in [`docs/design-review.md`](docs/design-review.md).
 
 ## License
 

@@ -91,7 +91,7 @@ Pad pitch and pad size are not on the wiki page. They come from Seeed's own KiCa
 
 ## Decision: own symbol and footprint instead of Seeed's
 
-Seeed publishes `XIAO-ESP32-C6-SMD` symbol and footprint (see Sources). Matchstick 4.0 uses its own `Seeed:XIAO_ESP32C6` and `Seeed_SMD:XIAO_ESP32C6` in outofjungle-kicad-library (decided 2026-12-23) because:
+Seeed publishes `XIAO-ESP32-C6-SMD` symbol and footprint (see Sources). Matchstick 4.0 uses its own `Seeed:XIAO_ESP32C6` and `Seeed_SMD:XIAO_ESP32C6` in [outofjungle-kicad-library](https://github.com/outofjungle/outofjungle-kicad-library) (decided 2026-12-23) because:
 
 - Seeed's symbol has all 24 pins as `passive`, so ERC can't check power or driver conflicts. Ours has 14 pins with real electrical types.
 - Seeed's footprint draws silkscreen over its own pads and has no antenna or test-pad keepouts.
