@@ -1,16 +1,39 @@
 # Silkscreen art scripts
 
-These scripts generate the front silkscreen footprint `Logo:callisto-starburst` (`libs/Logo.pretty/callisto-starburst.kicad_mod`): a halftone photo of the cat with a wavy starburst across the whole board. The source photo is [`docs/img/callisto.png`](../docs/img/callisto.png).
+These scripts generate the front silkscreen footprints `Logo:callisto-*` (in `libs/Logo.pretty/`): a halftone photo of the cat with a background radiating from its nose across the whole board. The source photo is [`docs/img/callisto.png`](../docs/img/callisto.png).
 
-The result is **equivalent, not byte-identical**, to the committed footprint (rerun on 2026-12-25: 437 ink polygons and 405.9 mm² of ink, against 439 and 405.4 mm² committed). You only need to rerun this if you change the art, the board outline or the parts' pads.
+## Styles
+
+Every style follows the same rules: centred on the cat's nose, a 1 mm bare gap around the cat, the background starts as small halftone dots next to the cat and becomes solid ink, and pads and holes are knocked out. The finer variants use the JLCPCB standard silkscreen limit (see below). Previews (3D renders on the real board) are in [`docs/img/logo-variants/`](../docs/img/logo-variants/).
+
+| Footprint | `STYLE` | Look |
+|---|---|---|
+| `callisto-rays` | `rays` | Straight retro sunburst: 36 equal rays. **This is the one on the board.** |
+| `callisto-wavy` | `wavy` | Wavy starburst. |
+| `callisto-groovy` | `groovy` | 22 twisting, wavy arms, each a wide band plus a thin line (three-tone look). |
+| `callisto-spiral` | `spiral` | 12-arm logarithmic spiral. |
+
+Add a style by adding an entry to `STYLES` at the top of `make_sunburst.py` (number of arms, ink wedges as fractions of a period, sway, wavelength, linear and logarithmic twist).
+
+## Print limits
+
+The target is the JLCPCB **standard** silkscreen process: strokes and spacing of at least **0.15 mm**, from [JLCPCB's silkscreen design specifications](https://jlcpcb.com/blog/character-design-specifications). The page gives no minimum for dots specifically, so a dot is treated like a stroke: 0.15 mm diameter with at least 0.15 mm between neighbours, which makes 0.30 mm the finest possible halftone pitch.
+
+- The cat is halftoned at **0.30 mm pitch, 0.15 mm minimum feature, 160 px/mm** (the older art used 0.5 mm and 0.2 mm at 80 px/mm). A pitch of 0.35 mm leaves a little margin if you prefer it.
+- The merged bitmap is cleaned once more (`MIN_MM=0.15`: close gaps narrower than 0.15 mm, then remove ink narrower than 0.15 mm) before tracing.
+- Always verify the result with `check_min_feature.py` (below).
+
+## Scripts
 
 | Script | Runs under | What it does |
 |---|---|---|
-| `halftone.py` | normal Python (venv) | Photo to 1-bit halftone PNG. Dots, holes and gaps are at least 0.2 mm. |
-| `compose_and_trace.py` | normal Python (venv) | Merges the cat bitmap and the ray polygons into one board-sized image at 80 px/mm and traces its contours to JSON. |
-| `trace_to_footprint.py` | **KiCad's Python** (`pcbnew`) | Contour JSON to a silkscreen footprint (`F.SilkS` polygons). |
+| `halftone.py` | normal Python (venv) | Photo to 1-bit halftone PNG. Every dot, hole and gap is at least `--min-feature` mm; `--outline` is the true width of the silhouette ring. |
+| `make_sunburst.py` | **KiCad's Python** (`pcbnew`) | Computes the background (`STYLE=wavy\|rays\|groovy\|spiral`), clips it to the board, knocks out pads, holes and the cat's 1 mm gap, adds the halftone fade, and dumps the polygons to JSON. |
+| `compose_and_trace.py` | normal Python (venv) | Merges the cat bitmap and the background polygons into one board-sized image (`PPM` px/mm), cleans it to `MIN_MM`, and traces the contours to JSON. |
+| `trace_to_footprint.py` | **KiCad's Python** | Contour JSON to a silkscreen footprint (`F.SilkS` polygons). |
 | `place_footprint.py` | **KiCad's Python** | Adds a library footprint to a copy of a board. |
-| `make_sunburst.py` | **KiCad's Python** | Computes the wavy rays, clips them to the board, knocks out pads and the cat's outline (1 mm gap), adds the halftone fade, and dumps the polygons to JSON. |
+| `check_min_feature.py` | normal Python (venv) | Measures the narrowest ink and gap in a finished footprint and exits 1 if any strip or channel is narrower than the limit. |
+| `render_3d.sh` | `kicad-cli` | Regenerates the README's 3D previews. |
 
 Two kinds of Python are needed:
 
@@ -21,37 +44,49 @@ V=.venv/bin/python
 mkdir -p /tmp/art
 ```
 
-## Recreate the footprint
+## Recreate a footprint
 
-Run from the repository root with KiCad closed (nothing here edits the real board).
+Run from the repository root with KiCad closed (nothing here edits the real board). The result is **equivalent, not byte-identical**, to a committed footprint. Steps 1 to 3 are shared by all styles; do steps 4 and 5 once per style.
 
 ```sh
+export PPM=160 MIN_MM=0.15           # 160 px/mm; clean the merged image to 0.15 mm
+
 # 1. Halftone the cat. Output is 16.55 mm tall; --rotate-ccw puts its base on the right (against J4).
-$V scripts/halftone.py docs/img/callisto.png /tmp/art/callisto \
-     --pitch 0.5 --height-mm 16.55 --local-contrast 2.0 --rotate-ccw
+$V scripts/halftone.py docs/img/callisto.png /tmp/art/cat --pitch 0.30 --min-feature 0.15 --px-per-mm 160 \
+     --height-mm 16.55 --local-contrast 2.0 --outline 0.2 --rotate-ccw
 
 # 2. Trace the cat alone into a temporary footprint (make_sunburst.py needs it for the cat's outline).
-$V scripts/compose_and_trace.py none /tmp/art/callisto_rot90ccw_ink-white-on-black.png /tmp/art/catonly
+$V scripts/compose_and_trace.py none /tmp/art/cat_rot90ccw_ink-white-on-black.png /tmp/art/catonly
 $KP scripts/trace_to_footprint.py /tmp/art/catonly_trace.json /tmp/art/scratch.pretty callisto-cat 186.025 104.5
 
 # 3. Put it on a scratch copy of the board.
 $KP scripts/place_footprint.py Matchstick-4.0.kicad_pcb /tmp/art/scratch.pretty callisto-cat 186.025 104.5 /tmp/art/scratch.kicad_pcb
 
-# 4. Compute the rays. PADS_ONLY=1 knocks out pads and holes only (not whole part outlines). DUMP writes the polygons.
-PADS_ONLY=1 DUMP=/tmp/art/rays.json $KP scripts/make_sunburst.py /tmp/art/scratch.kicad_pcb /tmp/art/junk.pretty F
+# 4. Compute the background for one style (wavy, rays, groovy or spiral).
+#    PADS_ONLY=1 knocks out pads and holes only (not whole part outlines). DUMP writes the polygons.
+S=spiral
+STYLE=$S PADS_ONLY=1 DUMP=/tmp/art/rays_$S.json $KP scripts/make_sunburst.py /tmp/art/scratch.kicad_pcb /tmp/art/junk.pretty F
 
-# 5. Merge cat + rays into one image, trace it, and write the final footprint into the project library.
-$V scripts/compose_and_trace.py /tmp/art/rays.json /tmp/art/callisto_rot90ccw_ink-white-on-black.png /tmp/art/final
-$KP scripts/trace_to_footprint.py /tmp/art/final_trace.json libs/Logo.pretty callisto-starburst 186.025 104.5
+# 5. Merge cat + background, trace it, write the footprint into the project library, and verify it.
+$V scripts/compose_and_trace.py /tmp/art/rays_$S.json /tmp/art/cat_rot90ccw_ink-white-on-black.png /tmp/art/final_$S
+$KP scripts/trace_to_footprint.py /tmp/art/final_$S\_trace.json libs/Logo.pretty callisto-$S 186.025 104.5 "Cat halftone + $S background"
+$V scripts/check_min_feature.py libs/Logo.pretty/callisto-$S.kicad_mod 0.15 160
 ```
 
-Then, in KiCad (closed during editing, or reload the board): place `Logo:callisto-starburst` at **X 186.025, Y 104.5**, rotation 0, front side. Hide its reference text and mark it board-only (no schematic symbol). Run ERC and DRC.
+To use a style, in KiCad (closed during editing, or reload the board): place `Logo:callisto-<style>` at **X 186.025, Y 104.5**, rotation 0, front side, remove the old art footprint, hide its reference text and mark it board-only (no schematic symbol). Run ERC and DRC, then `scripts/render_3d.sh` (see `AGENTS.md`).
+
+## Verifying the print limit
+
+`check_min_feature.py FOOTPRINT [LIMIT_MM] [PPM]` rasterises the footprint and removes ink and fills gaps narrower than the limit (default 0.15 mm); whatever changes is a violation. Where two round dots nearly touch, the pinch point is always narrower than any limit, so spots under 0.03 mm² (tips and cusps that print shut) are reported as "pinch points" and tolerated, while real strips and channels fail.
+
+Result for the committed footprints (2026-12-26): `callisto-rays`, `-wavy`, `-groovy` and `-spiral` pass. An earlier footprint (`callisto-starburst`, 0.5 mm pitch) had 70 ink strips narrower than 0.15 mm, because in the older `halftone.py` the silhouette outline was eroded with a diameter where a radius was meant, so a requested 0.25 mm outline was only 0.125 mm wide. This is fixed in the script and that footprint was removed.
 
 ## Things that are fixed in the scripts
 
 - **Position of the cat:** the cat is centred at (188.895, 104.5) in `compose_and_trace.py`, with its base against J4's left edge (x = 197.17).
-- **Starburst centre:** the swirl is centred on the cat's nose at (190.30, 100.47), set by `ORIGIN` in `make_sunburst.py`. It was read off the halftone image, so move it if you change the cat's size or position.
-- **Ray settings** (top of `make_sunburst.py`): 12° period, 6° ink, 22° sway, 34 mm wavelength, 1 mm gap, 0.6 mm edge inset.
+- **Centre of the background:** the pattern is centred on the cat's nose at (190.30, 100.47), set by `ORIGIN` in `make_sunburst.py`. It was read off the halftone image, so move it if you change the cat's size or position.
+- **Style settings** (the `STYLES` table in `make_sunburst.py`): arms, ink wedges, sway, wavelength, twist. 1 mm gap around the cat, 0.6 mm edge inset.
+- **Halftone fade next to the cat:** 0.5 mm dot lattice at 45°, 5 dot bands growing from 0.16 mm to 0.35 mm diameter, then 4 bands of shrinking bare holes (0.32 mm down to 0.16 mm), 0.5 mm per band, then solid.
 - **Board outline:** `make_sunburst.py` reads the extents from the board's Edge.Cuts segments (166.05..206.0, 87.5..121.5).
 - **Pad knockouts:** these are rectangles (pad box plus 0.5 mm), which gives the blocky gaps around C2, the switches and J4.
 - **Back side:** `make_sunburst.py ... B` generates a back-silk version, but the board does not use it. Back labels and text are plain KiCad text, not generated.

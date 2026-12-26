@@ -4,7 +4,9 @@
 Run with KiCad's bundled python:  python3 make_sunburst.py BOARD.kicad_pcb OUT.pretty
 Wavy rays swirl out in all directions from the cat's nose, are clipped to the board
 (inset), and knocked out around every other footprint (pads, silk, text), the cat and the mounting holes.
-Every ink wedge and every gap is >= MIN_W mm wide, above the ~0.15 mm JLC/PCBWay silkscreen limit.
+Background style is chosen with the STYLE environment variable: wavy (default), rays, groovy, spiral.
+Every ink and gap feature is meant to be >= 0.15 mm, the JLCPCB standard silkscreen limit; compose_and_trace.py
+enforces it on the final bitmap and check_min_feature.py verifies the finished footprint.
 """
 import sys, math, os
 import pcbnew
@@ -15,9 +17,20 @@ PADS_ONLY = bool(os.environ.get('PADS_ONLY'))   # knock out only pads/holes (not
 DUMP = os.environ.get('DUMP')                    # write the ink polygons (board mm, with holes) to this JSON file
 SIDE_CU = pcbnew.F_Cu if SIDE == 'F' else pcbnew.B_Cu
 ORIGIN = (190.30, 100.47)     # ray focus: the cat's nose (from the halftone image; art spans x 180.62..197.17, y 94.34..114.56)
-PERIOD, INK = 12.0, 6.0       # degrees: one ink + one gap; equal widths like the reference image
-SWAY, WAVELEN, PHASE = 22.0, 34.0, 0.0   # swirl amplitude (degrees), wavelength (mm along the ray), phase (rad)
-R0, R1 = 3.0, 60.0            # ray start radius (ink width >= 0.3 mm there) and overshoot length
+# Background styles. Each is N repeating "arms" around ORIGIN; WEDGES are the ink parts of one period (fractions
+# of the period, the rest is bare). The angle of every edge at radius r (mm) is shifted by
+#   SWAY*sin(2*pi*r/WAVELEN) + TWIST*r + LOGTWIST*ln(r/R0)      (degrees)
+# so arms wiggle (SWAY), spiral linearly (TWIST) or spiral logarithmically (LOGTWIST) but keep constant angular width.
+STYLES = {
+    "wavy":   dict(n=30, wedges=[(0.0, 0.5)], sway=22.0, wavelen=34.0, twist=0.0, logtwist=0.0),    # wavy starburst (the one on the board)
+    "rays":   dict(n=36, wedges=[(0.0, 0.5)], sway=0.0,  wavelen=34.0, twist=0.0, logtwist=0.0),    # straight retro sunburst
+    "groovy": dict(n=22, wedges=[(0.0, 0.37), (0.56, 0.69)], sway=20.0, wavelen=16.0, twist=5.0, logtwist=0.0),  # wide arm + thin line, wavy and twisting
+    "spiral": dict(n=12, wedges=[(0.0, 0.5)], sway=0.0,  wavelen=34.0, twist=0.0, logtwist=105.0),  # logarithmic spiral
+}
+STYLE = os.environ.get('STYLE', 'wavy')
+ST = STYLES[STYLE]
+PHASE = 0.0
+R0, R1 = 3.0, 60.0            # ray start radius and overshoot length
 EDGE_INSET, KO_MARGIN, CAT_MARGIN = 0.6, 0.5, 1.0
 b = pcbnew.LoadBoard(board_path)
 
@@ -28,22 +41,25 @@ def poly(pts):
 def rect(l, t, r, bt, m):
     return poly([(l - m, t - m), (r + m, t - m), (r + m, bt + m), (l - m, bt + m)])
 
-# rays: a full 360 degree fan around ORIGIN, bent into a wavy swirl: the angle of every ray edge is offset by
-# SWAY*sin(2*pi*r/WAVELEN), so all rays wiggle together and keep a constant angular width (they widen with r)
+# rays: a full 360 degree fan around ORIGIN (see STYLES above)
 rays = pcbnew.SHAPE_POLY_SET()
 k = 0
-n_rays = int(round(360.0 / PERIOD))
-step = 0.4
+step = 0.1
 nr = int((R1 - R0) / step) + 1
-for i in range(n_rays):
-    base = i * PERIOD
-    L, Rr = [], []
-    for j in range(nr):
-        r = R0 + j * step
-        d = SWAY * math.sin(2 * math.pi * r / WAVELEN + PHASE)
-        for ang, lst in ((base + d, L), (base + INK + d, Rr)):
-            t = math.radians(ang); lst.append((ORIGIN[0] + r * math.cos(t), ORIGIN[1] + r * math.sin(t)))
-    rays.AddOutline(poly(L + Rr[::-1])); k += 1
+period = 360.0 / ST["n"]
+def offset(r):
+    return (ST["sway"] * math.sin(2 * math.pi * r / ST["wavelen"] + PHASE) + ST["twist"] * r
+            + ST["logtwist"] * math.log(r / R0))
+for i in range(ST["n"]):
+    base = i * period
+    for f0, f1 in ST["wedges"]:
+        L, Rr = [], []
+        for j in range(nr):
+            r = R0 + j * step
+            d = offset(r)
+            for ang, lst in ((base + f0 * period + d, L), (base + f1 * period + d, Rr)):
+                t = math.radians(ang); lst.append((ORIGIN[0] + r * math.cos(t), ORIGIN[1] + r * math.sin(t)))
+        rays.AddOutline(poly(L + Rr[::-1])); k += 1
 rays.Simplify()
 
 # board outline (rectangle with rounded corners, take its bbox) inset
@@ -106,12 +122,13 @@ for i in range(rays.OutlineCount()):
 
 # ---- halftone transition next to the cat: the rays start as small dots, grow, invert into solid ink with
 # shrinking bare holes, and become fully solid HT_BANDS*HT_BAND_W mm away from the cat silhouette.
-# Dot lattice: 45 degrees, pitch HT_PITCH; every dot, hole, gap and web stays >= 0.2 mm.
-HT_PITCH, HT_BAND_W = 0.7, 0.6
-R_DOT = [0.10, 0.14, 0.18, 0.22, 0.25]      # ink-dot radii, band 0 (next to the cat) outward
-R_HOLE = [0.22, 0.18, 0.14, 0.10]           # bare-hole radii in solid ink, continuing outward
+# Dot lattice: 45 degrees, pitch HT_PITCH; every dot, hole, gap and web stays >= 0.15 mm
+# (smallest dot or hole is 2*0.08 = 0.16 mm; largest dot leaves 0.5 - 2*0.175 = 0.15 mm gap; smallest web 0.5 - 2*0.16 = 0.18 mm).
+HT_PITCH, HT_BAND_W = 0.5, 0.5
+R_DOT = [0.08, 0.105, 0.13, 0.155, 0.175]   # ink-dot radii, band 0 (next to the cat) outward
+R_HOLE = [0.16, 0.13, 0.105, 0.08]          # bare-hole radii in solid ink, continuing outward
 NB = len(R_DOT) + len(R_HOLE)
-def circle(cx, cy, r, n=14):
+def circle(cx, cy, r, n=32):
     return poly([(cx + r * math.cos(2 * math.pi * q / n), cy + r * math.sin(2 * math.pi * q / n)) for q in range(n)])
 if cat_sil is not None:
     infl = [pcbnew.SHAPE_POLY_SET(cat_sil)]
@@ -128,8 +145,8 @@ if cat_sil is not None:
     dots, holes = pcbnew.SHAPE_POLY_SET(), pcbnew.SHAPE_POLY_SET()
     hole_zone = pcbnew.SHAPE_POLY_SET()
     for k in range(len(R_DOT), NB): hole_zone.BooleanAdd(bands[k])
-    for i in range(-80, 81):
-        for j in range(-80, 81):
+    for i in range(-120, 121):
+        for j in range(-120, 121):
             for off, isdot in ((0.0, True), (0.5, False)):
                 x = ORIGIN[0] + ((i + off) * c45 - (j + off) * s45) * HT_PITCH
                 y = ORIGIN[1] + ((i + off) * s45 + (j + off) * c45) * HT_PITCH
@@ -170,7 +187,7 @@ fp = pcbnew.FOOTPRINT(pcbnew.BOARD()); name = "Sunburst_BoardWide_SilkScreen" + 
 fp.SetFPID(pcbnew.LIB_ID("Logo", name)); fp.SetReference("REF**"); fp.SetValue(name)
 for t in (fp.Reference(), fp.Value()): t.SetLayer(pcbnew.F_Fab); t.SetVisible(False)
 fp.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_POS_FILES | pcbnew.FP_EXCLUDE_FROM_BOM)
-fp.SetLibDescription("Half-sunburst rays, F.SilkS; generated by docs/sunburst/make_sunburst.py for this board only")
+fp.SetLibDescription("Background rays, F.SilkS; generated by scripts/make_sunburst.py for this board only")
 n = 0
 for i in range(out.OutlineCount()):
     one = pcbnew.SHAPE_POLY_SET(); one.AddOutline(out.Outline(i))
@@ -180,4 +197,4 @@ for i in range(out.OutlineCount()):
     sh.SetLayer(pcbnew.F_SilkS if SIDE == 'F' else pcbnew.B_SilkS); sh.SetWidth(0); sh.SetFilled(True); fp.Add(sh); n += 1
 os.makedirs(lib, exist_ok=True)
 pcbnew.PCB_IO_KICAD_SEXPR().FootprintSave(lib, fp)
-print(f"{name}: {k} rays -> {n} ink pieces, origin offset ({cx:.3f}, {cy:.3f}); board x {el:.2f}..{er:.2f} y {et:.2f}..{eb:.2f}; cat knockout {'yes' if cat else 'NO'}")
+print(f"{STYLE}: {name}: {ST["n"]} arms -> {n} ink pieces, origin offset ({cx:.3f}, {cy:.3f}); board x {el:.2f}..{er:.2f} y {et:.2f}..{eb:.2f}; cat knockout {'yes' if cat else 'NO'}")

@@ -64,7 +64,7 @@ ink = opening(ink, m) & mask
 ink = ~opening(~ink, m) & mask
 
 if a.outline > 0:
-    inner = ndi.binary_erosion(mask, structure=disk(a.outline))
+    inner = ndi.binary_erosion(mask, structure=disk(2 * a.outline))   # disk() takes a diameter, so 2x gives a ring a.outline wide
     ink |= mask & ~inner
 
 out = Image.fromarray((ink * 255).astype(np.uint8), "L").convert("1")

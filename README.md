@@ -10,7 +10,7 @@ Matchstick 4.0 is the successor to [Matchstick 3.0](https://github.com/outofjung
 
 | Front | Back |
 |---|---|
-| ![Matchstick 4.0, front: halftone cat and starburst silkscreen, terminal block and 1000 uF capacitor](docs/img/3d-top.png) | ![Matchstick 4.0, back: pin labels, 74HCT125D, title text and the XIAO's pad rows](docs/img/3d-bottom.png) |
+| ![Matchstick 4.0, front: halftone cat and sunburst silkscreen, terminal block and 1000 uF capacitor](docs/img/3d-top.png) | ![Matchstick 4.0, back: pin labels, 74HCT125D, title text and the XIAO's pad rows](docs/img/3d-bottom.png) |
 
 ## Hardware overview
 
@@ -112,7 +112,7 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 - Two unplated M2 mounting holes (H1, H2) at x = 186.0 mm, centred between the left and right edges, at y = 90.7 and 118.3 mm (mirrored about the board's horizontal centre line at y = 104.5). The pad rows of the XIAO run along the top and bottom of the board; the switch/LED clusters sit above and below C2.
 - U1's footprint carries an **antenna keepout** (no copper on any layer at the antenna end) and a **keepout under the module's bottom test pads** on its own side. See [`docs/xiao-esp32c6.md`](docs/xiao-esp32c6.md).
 - Routed: the +5V trunk is 2.0 mm wide (0.8 mm for the branch to U2/C1); signals are 0.4 mm; vias are 0.8/0.4 mm (1.2/0.6 mm for +5V). Ground is a copper pour on both layers, stitched with 17 vias.
-- **Silkscreen art (front):** the generated footprint `Logo:callisto-starburst` (a halftone cat with a starburst across the board). The source photo is [`docs/img/callisto.png`](docs/img/callisto.png); the steps to regenerate it are in [`scripts/README.md`](scripts/README.md).
+- **Silkscreen art (front):** the generated footprint `Logo:callisto-rays` (a halftone cat with a straight sunburst across the board). The source photo is [`docs/img/callisto.png`](docs/img/callisto.png); the steps to regenerate it, and the other styles, are in [`scripts/README.md`](scripts/README.md).
 - **Silkscreen (back):** a solid 5 × 5 mm square under the XIAO is reserved for JLCPCB's serial-number barcode. When ordering, choose 5 × 5 mm and "Specify Position".
 
 ## Repository layout
@@ -132,7 +132,7 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 │   ├── Custom.kicad_sym          74HCT125D symbol (U2)
 │   ├── SparkFun.kicad_sym        COM-08720 button symbol (SW1, SW2)
 │   ├── SparkFun.pretty/          COM-08720 button footprint
-│   └── Logo.pretty/              callisto-starburst front silkscreen art
+│   └── Logo.pretty/              callisto-* front silkscreen art (rays is on the board)
 │
 ├── docs/
 │   ├── xiao-esp32c6.md           XIAO research: pinout, special pins, mechanical, sources
@@ -161,7 +161,7 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 | `libs/Seeed.kicad_sym`, `libs/Seeed_SMD.pretty` | `XIAO_ESP32C6` symbol and footprint | U1 |
 | `libs/Custom.kicad_sym` | `74HCT125D` symbol | U2 |
 | `libs/SparkFun.kicad_sym`, `libs/SparkFun.pretty` | `SparkFun_COM-08720` symbol and footprint | SW1, SW2 |
-| `libs/Logo.pretty` | `callisto-starburst` footprint | Front silkscreen art (halftone cat and starburst) |
+| `libs/Logo.pretty` | `callisto-rays` (plus alternative styles) | Front silkscreen art (halftone cat and sunburst) |
 
 The same parts also live in the author's [outofjungle-kicad-library](https://github.com/outofjungle/outofjungle-kicad-library). That repo is the master copy for new parts, and the copies in `libs/` are a snapshot taken at this commit. Standard KiCad libraries (`Device`, `Connector`, `power`, `Resistor_SMD`, and so on) come with KiCad.
 
