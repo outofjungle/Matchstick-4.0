@@ -112,8 +112,8 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 - Two unplated M2 mounting holes (H1, H2) at x = 186.0 mm, centred between the left and right edges, at y = 90.7 and 118.3 mm (mirrored about the board's horizontal centre line at y = 104.5). The pad rows of the XIAO run along the top and bottom of the board; the switch/LED clusters sit above and below C2.
 - U1's footprint carries an **antenna keepout** (no copper on any layer at the antenna end) and a **keepout under the module's bottom test pads** on its own side. See [`docs/xiao-esp32c6.md`](docs/xiao-esp32c6.md).
 - Routed: the +5V trunk is 2.0 mm wide (0.8 mm for the branch to U2/C1); signals are 0.4 mm; vias are 0.8/0.4 mm (1.2/0.6 mm for +5V). Ground is a copper pour on both layers, stitched with 17 vias.
-- **Silkscreen art (front):** footprint `Logo:callisto-starburst` is a halftone cat with a wavy starburst radiating from its nose across the whole board, with a 1 mm gap around the cat. Every dot, hole and gap is at least 0.2 mm so JLCPCB and PCBWay can print it. The source photo is [`docs/img/callisto.png`](docs/img/callisto.png) and the steps to regenerate the footprint are in [`scripts/README.md`](scripts/README.md). Part labels and outlines print on top of the art.
-- **Silkscreen (back):** mirrored net labels beside each J4 pin (`+5V`, `C2`, `D2`, `GND`, `+5V`, `C1`, `D1`, `GND` from pin 8 down to pin 1), `CALLISTO` (large) over `MATCHSTICK` and `0x04`, `0x76656E Labs 2026`, and a solid 5 × 5 mm square centred under the XIAO, where JLCPCB prints its 2D serial-number barcode if you order it (choose 5 × 5 mm and "Specify Position"). The module hides it once soldered.
+- **Silkscreen art (front):** the generated footprint `Logo:callisto-starburst` (a halftone cat with a starburst across the board). The source photo is [`docs/img/callisto.png`](docs/img/callisto.png); the steps to regenerate it are in [`scripts/README.md`](scripts/README.md).
+- **Silkscreen (back):** a solid 5 × 5 mm square under the XIAO is reserved for JLCPCB's serial-number barcode. When ordering, choose 5 × 5 mm and "Specify Position".
 
 ## Repository layout
 

@@ -47,7 +47,6 @@ What the review found correct (not to be re-litigated): 74HCT125 pinout and OE p
 
 | ID | Pri | Item |
 |----|-----|------|
-| D1 | A | **`gpio-boot-states.md` is stale.** Its table still says buffer inputs are D0 to D3 and D4/D5 are free; the design uses D4, D5, D7, D8 for buffers and D2, D10 for LEDs. The conclusion holds, the table contradicts the design. |
-| D2 | B | **DRC "clean" is partly by configuration.** `silk_overlap`, `silk_over_copper`, `silk_edge_clearance`, `missing_courtyard` and `track_not_centered_on_via` are set to ignore in `Matchstick-4.0.kicad_pro`. Re-enable at least the silk checks and fix what they report, then state in the README which checks are off. |
-| D3 | C | **`Matchstick-4.0.kicad_dru` is headed "PCBWay"** while the docs discuss JLCPCB. Pick the fab and use its rules. |
-| D4 | C | **Run DRC in the pre-commit hook** (`kicad-cli pcb drc --schematic-parity`), not only the 3D-image check. |
+| D1 | B | **DRC "clean" is partly by configuration.** `silk_overlap`, `silk_over_copper`, `silk_edge_clearance`, `missing_courtyard` and `track_not_centered_on_via` are set to ignore in `Matchstick-4.0.kicad_pro`. Re-enable at least the silk checks and fix what they report, then state in the README which checks are off. |
+| D2 | C | **`Matchstick-4.0.kicad_dru` is headed "PCBWay"** while the docs discuss JLCPCB. Pick the fab and use its rules. |
+| D3 | C | **Run DRC in the pre-commit hook** (`kicad-cli pcb drc --schematic-parity`), not only the 3D-image check. |
