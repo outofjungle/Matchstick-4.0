@@ -33,6 +33,9 @@ The target is the JLCPCB **standard** silkscreen process: strokes and spacing of
 | `trace_to_footprint.py` | **KiCad's Python** | Contour JSON to a silkscreen footprint (`F.SilkS` polygons). |
 | `place_footprint.py` | **KiCad's Python** | Adds a library footprint to a copy of a board. |
 | `check_min_feature.py` | normal Python (venv) | Measures the narrowest ink and gap in a finished footprint and exits 1 if any strip or channel is narrower than the limit. |
+| `make_wordmark.py` | normal Python (venv) | Retro title lettering (border, infill, halo, drop shadow) to a contour JSON; see below. |
+| `swap_logo.py` | **KiCad's Python** | Replaces the front logo footprint on the board with another `callisto-*` style. |
+| `swap_title.py` | **KiCad's Python** | Replaces the back title on the board with a `callisto-title-*` footprint. |
 | `render_3d.sh` | `kicad-cli` | Regenerates the README's 3D previews. |
 
 Two kinds of Python are needed:
@@ -74,6 +77,29 @@ $V scripts/check_min_feature.py libs/Logo.pretty/callisto-$S.kicad_mod 0.15 160
 ```
 
 To use a style, in KiCad (closed during editing, or reload the board): place `Logo:callisto-<style>` at **X 186.025, Y 104.5**, rotation 0, front side, remove the old art footprint, hide its reference text and mark it board-only (no schematic symbol). Run ERC and DRC, then `scripts/render_3d.sh` (see `AGENTS.md`).
+
+## Back title lettering
+
+The CALLISTO title on the back is retro 3D lettering in the style of 90s computer-generated logos: heavy slanted sans-serif letters, filled solid, with a solid outline around the whole group and the letters extruded toward the lower right. A bare keyline separates the letters from the extrusion, which is drawn as an outline filled with halftone dots. `make_wordmark.py` builds it as exact vector geometry (sharp corners, straight sweeps) and the result is the footprint `Logo:callisto-title`.
+
+Options of `make_wordmark.py`: `--infill fill|none` (filled or bare letters), `--shadow dots|solid|bands` (extrusion fill; bands are stacked stripes like the reference), `--width`, `--border` 0.15 mm, `--keyline` 0.20 mm, `--extrude-x/-y` 1.1 x 1.5 mm, `--tracking` 0.03 em, dots 0.20 mm at 0.35 mm pitch. Bare pockets under 0.09 mm2 are filled, because they cannot print.
+
+The font is **Barlow Condensed Black Italic**, licensed under the SIL Open Font License, from [Google Fonts](https://fonts.google.com/specimen/Barlow+Condensed). The font file is not in this repository; download it once:
+
+```sh
+curl -L -o /tmp/art/BarlowCondensed-BlackItalic.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/BarlowCondensed-BlackItalic.ttf
+```
+
+```sh
+# canvas 17.2 x 5.0 mm, centred at (175.8, 91.0)
+$V scripts/make_wordmark.py /tmp/art/BarlowCondensed-BlackItalic.ttf /tmp/art/title.json --width 17.2 --infill fill --shadow dots
+$KP scripts/trace_to_footprint.py /tmp/art/title.json libs/Logo.pretty callisto-title 175.8 91.0 "CALLISTO title lettering"
+$V scripts/check_min_feature.py libs/Logo.pretty/callisto-title.kicad_mod 0.15 160
+# put it on the board (removes the previous title), then render the previews
+$KP scripts/swap_title.py Matchstick-4.0.kicad_pcb libs/Logo.pretty callisto-title
+```
+
+The canvas is the free strip on the back between the mounting hole and the board edge (x 167.2 to 184.4, y 88.0 to 94.0), above the XIAO's pin-1 mark. The art is drawn as it reads from the printed side, and the footprint is flipped to B.Cu so KiCad mirrors it correctly.
 
 ## Verifying the print limit
 

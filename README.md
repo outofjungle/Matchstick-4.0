@@ -10,7 +10,7 @@ Matchstick 4.0 is the successor to [Matchstick 3.0](https://github.com/outofjung
 
 | Front | Back |
 |---|---|
-| ![Matchstick 4.0, front: halftone cat and sunburst silkscreen, terminal block and 1000 uF capacitor](docs/img/3d-top.png) | ![Matchstick 4.0, back: pin labels, 74HCT125D, title text and the XIAO's pad rows](docs/img/3d-bottom.png) |
+| ![Matchstick 4.0, front: halftone cat and sunburst silkscreen, terminal block and 1000 uF capacitor](docs/img/3d-top.png) | ![Matchstick 4.0, back: pin labels, 74HCT125D, CALLISTO title and the XIAO's pad rows](docs/img/3d-bottom.png) |
 
 ## Hardware overview
 
@@ -113,7 +113,7 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 - U1's footprint carries an **antenna keepout** (no copper on any layer at the antenna end) and a **keepout under the module's bottom test pads** on its own side. See [`docs/xiao-esp32c6.md`](docs/xiao-esp32c6.md).
 - Routed: the +5V trunk is 2.0 mm wide (0.8 mm for the branch to U2/C1); signals are 0.4 mm; vias are 0.8/0.4 mm (1.2/0.6 mm for +5V). Ground is a copper pour on both layers, stitched with 17 vias.
 - **Silkscreen art (front):** the generated footprint `Logo:callisto-rays` (a halftone cat with a straight sunburst across the board). The source photo is [`docs/img/callisto.png`](docs/img/callisto.png); the steps to regenerate it, and the other styles, are in [`scripts/README.md`](scripts/README.md).
-- **Silkscreen (back):** a solid 5 × 5 mm square under the XIAO is reserved for JLCPCB's serial-number barcode. When ordering, choose 5 × 5 mm and "Specify Position".
+- **Silkscreen (back):** the CALLISTO title is generated retro 3D lettering (`Logo:callisto-title`: filled letters, dotted extrusion; recipe in [`scripts/README.md`](scripts/README.md))). A solid 5 × 5 mm square under the XIAO is reserved for JLCPCB's serial-number barcode. When ordering, choose 5 × 5 mm and "Specify Position".
 
 ## Repository layout
 
