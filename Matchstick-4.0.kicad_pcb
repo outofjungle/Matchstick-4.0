@@ -19010,9 +19010,9 @@
 		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "LED handsolder")
 		(property "Reference" "D1"
-			(at -3.160856 -0.126557 343)
+			(at 1.79958 -1.504456 355)
 			(layer "F.SilkS")
-			(uuid "3471623e-03be-4d2d-bbe9-f1f2f25195a6")
+			(uuid "43f198a3-f9f6-43e6-b75c-21e6139d1f3a")
 			(effects
 				(font
 					(size 1 1)
@@ -19023,7 +19023,7 @@
 		(property "Value" "LED"
 			(at 0 1.65 0)
 			(layer "F.Fab")
-			(uuid "fe013cfa-0734-4317-81c6-4288188b01fc")
+			(uuid "5ea933f9-459e-400d-afab-4dba85146e11")
 			(effects
 				(font
 					(size 1 1)
@@ -19035,7 +19035,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "4ed0ced3-3137-4b42-82b5-8823d627afdd")
+			(uuid "cd5e1f1a-9130-434c-ae67-7d5c1cb1ab27")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19047,7 +19047,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "2e28c988-ece2-48af-8044-f85fc716d9d5")
+			(uuid "ec9226d8-24fa-469e-90c8-b09ca8bf191d")
 			(effects
 				(font
 					(size 1.27 1.27)
