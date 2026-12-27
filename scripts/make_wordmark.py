@@ -2,7 +2,7 @@
 """Retro 3D title lettering as silkscreen art, built as exact vector geometry (sharp corners, straight sweeps).
 
 usage (venv python with fontTools, shapely, numpy):
-  make_wordmark.py FONT.ttf OUT_TRACE.json [--text CALLISTO] [--infill none|fill] [--shadow bands|solid|dots]
+  make_wordmark.py FONT.ttf OUT_TRACE.json [--text CALISTO | "MATCH|STICK|4.0"] [--infill none|fill] [--shadow bands|solid|dots]
 
 Writes a contour JSON for trace_to_footprint.py (KiCad's python):
   trace_to_footprint.py OUT_TRACE.json libs/Logo.pretty NAME CX CY "description"
@@ -24,13 +24,16 @@ from shapely import affinity
 
 ap = argparse.ArgumentParser()
 ap.add_argument("font"); ap.add_argument("out")
-ap.add_argument("--text", default="CALLISTO")
+ap.add_argument("--text", default="CALISTO")
 ap.add_argument("--infill", choices=["none", "fill"], default="fill")
 ap.add_argument("--shadow", choices=["bands", "solid", "dots"], default="bands")
 ap.add_argument("--width", type=float, default=17.8); ap.add_argument("--height", type=float, default=5.0)
 ap.add_argument("--border", type=float, default=0.15); ap.add_argument("--keyline", type=float, default=0.20)
 ap.add_argument("--extrude-x", type=float, default=1.1); ap.add_argument("--extrude-y", type=float, default=1.5)
 ap.add_argument("--band", type=float, default=0.2, help="ink stripe width (gap = --keyline)")
+ap.add_argument("--align", choices=["left", "right"], default="left", help="alignment of the lines of a multi-line text")
+ap.add_argument("--anchor", choices=["left", "right"], default="left", help="place the group at the left or right end of the canvas")
+ap.add_argument("--line-gap", type=float, default=0.25, help="extra line spacing as a fraction of the cap height")
 ap.add_argument("--tracking", type=float, default=0.03, help="extra letter spacing in em")
 ap.add_argument("--pitch", type=float, default=0.35); ap.add_argument("--dot", type=float, default=0.20)
 ap.add_argument("--ppm", type=float, default=160.0)
@@ -58,16 +61,24 @@ class Flat(BasePen):
     _endPath = _closePath
 
 font = TTFont(a.font); gs = font.getGlyphSet(); cmap = font.getBestCmap(); upm = font["head"].unitsPerEm
-x = 0.0; parts = []
-for ch in a.text:
-    gn = cmap[ord(ch)]; p = Flat(gs); gs[gn].draw(p)
-    g = None
-    for r in p.rings:                                   # even-odd: counters cut out of outers
-        pg = Polygon(r).buffer(0)
-        g = pg if g is None else g.symmetric_difference(pg)
-    if g is not None: parts.append(affinity.translate(g, x, 0))
-    x += font["hmtx"][gn][0] + a.tracking * upm
-F0 = unary_union(parts)
+cap = font["OS/2"].sCapHeight
+lines = []                                              # one list of glyph polygons per text line ("|" separates lines)
+for li, text in enumerate(a.text.split("|")):
+    x = 0.0; parts = []
+    for ch in text:
+        gn = cmap[ord(ch)]; p = Flat(gs); gs[gn].draw(p)
+        g = None
+        for r in p.rings:                               # even-odd: counters cut out of outers
+            pg = Polygon(r).buffer(0)
+            g = pg if g is None else g.symmetric_difference(pg)
+        if g is not None: parts.append(affinity.translate(g, x, -li * cap * (1 + a.line_gap)))
+        x += font["hmtx"][gn][0] + a.tracking * upm
+    lines.append(unary_union(parts))
+if a.align == "right":                                  # flush the right ends of the lines
+    rmax = max(l.bounds[2] for l in lines)
+    lines = [affinity.translate(l, rmax - l.bounds[2], 0) for l in lines]
+parts = lines
+F0 = unary_union(lines)
 minx, miny, maxx, maxy = F0.bounds
 b, key = a.border, a.keyline
 dx, dy = a.extrude_x, a.extrude_y                       # extrusion vector in mm, toward lower right (y down in art space)
@@ -80,6 +91,7 @@ if lh + dy + 2 * b > a.height:
 F = affinity.scale(affinity.translate(F0, -minx, -maxy), sc, -sc, origin=(0, 0))
 F = affinity.translate(F, b, b).buffer(0)
 gw, gh = lw + dx + 2 * b, lh + dy + 2 * b
+if a.anchor == "right": F = affinity.translate(F, a.width - gw, 0)   # group flush with the right end of the canvas
 print(f"letters {lw:.2f} x {lh:.2f} mm, group {gw:.2f} x {gh:.2f} mm")
 
 def sweep(geom, vx, vy):
@@ -138,10 +150,12 @@ else:                                                   # bands: stripes of dept
         stripes.append(outer.difference(inner)); k += 1
     ext = unary_union(stripes).intersection(ext_zone)
 ink = unary_union([ring_G, ring_F, face, ext])
+from shapely.validation import make_valid
+ink = make_valid(ink).buffer(0)                         # touching shapes can leave an invalid union; the buffers below drop parts of those
 # drop slivers under the print limit (opening), keep corners sharp
 r = a.minf / 2 - 0.005
-ink = ink.buffer(r, **mit).buffer(-r, **mit)       # close gaps narrower than the limit
-ink = ink.buffer(-r, **mit).buffer(r, **mit)       # then open
+ink = ink.buffer(r, join_style=1, quad_segs=8).buffer(-r, join_style=1, quad_segs=8)   # close gaps narrower than the limit (round joins: mitre buffers lose parts of merged shapes)
+ink = ink.buffer(-r, **mit).buffer(r, **mit)       # then open (mitre keeps convex corners sharp)
 ink = ink.intersection(box(0, 0, a.width, a.height))
 def fill_pockets(g, amax=0.09):                          # bare pockets under 0.09 mm2 cannot print: fill them
     out = []
@@ -150,7 +164,9 @@ def fill_pockets(g, amax=0.09):                          # bare pockets under 0.
     return unary_union(out)
 ink = fill_pockets(ink)
 def drop_fragments(g, lo=0.045, hi=0.4):                 # loose slivers left where an outline was cut (dots are ~0.03 mm2)
-    return unary_union([pg for pg in (g.geoms if hasattr(g, "geoms") else [g]) if not (lo < pg.area < hi)])
+    faces = F.buffer(0.05)                              # never drop a letter: only loose pieces that touch no letter face
+    return unary_union([pg for pg in (g.geoms if hasattr(g, "geoms") else [g])
+                        if not (lo < pg.area < hi) or pg.intersects(faces)])
 ink = drop_fragments(ink)
 
 polys = []

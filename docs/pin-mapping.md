@@ -51,5 +51,6 @@ Reasoning:
 | 4 | Mark every unused module pin with a no-connect flag. | ERC cleanliness. 3.0 left them as unconnected pins. |
 | 5 | Local library tables (`sym-lib-table`, `fp-lib-table`) in the project. | 3.0 depended on a global table that didn't list every footprint library, so ERC and DRC reported missing libraries. |
 | 6 | Symbols and footprints in the project match the library versions. | 3.0 had symbol mismatches against the library. |
+| 7 | Mounting holes: unplated M1 holes (1.2 mm) H1 (204.0, 89.65), H2 (180.0, 117.0) and H3 (204.0, 119.35) replace the two M2 holes on the centre line (x 186.0). The schematic symbols H1 and H2 changed only their Footprint and Value text (`MountingHole:MountingHole_1.2mm_M1`, `MountingHole_M1`); nets and wiring are untouched. H3 is board-only, with no schematic symbol. Decided 2026-12-26. | Three points on a triangle do not pivot; it frees the top neck for the title art. |
 
 The power change and the button change do not affect the module mapping.

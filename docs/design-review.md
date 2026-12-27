@@ -29,7 +29,6 @@ What the review found correct (not to be re-litigated): 74HCT125 pinout and OE p
 
 | ID | Pri | Item |
 |----|-----|------|
-| M1 | A | **Mounting holes are on the centreline only** (H1, H2 at x = 186, near top and bottom edges). The board pivots on that axis, with C2 and the XIAO on one side and the terminal block on the other, so terminal-screw torque and wire pull rock it. Use four corner holes, or put holes on both sides of the heavy parts. Likely needs some re-routing near the necks. |
 | M2 | A | **Standoff height.** The XIAO is on the back, so module plus connector stand about 3.5 mm proud and the board rests on it. Specify standoffs of 5 mm or more, or add bumpers. Also check a real USB-C plug with a fat overmould seats fully (the connector protrudes about 1.35 mm past the left edge). |
 | M3 | B | **Missing 3D models** for the XIAO and the switches. Without them the height and collision check (C2 versus module on opposite sides) is not meaningful. |
 

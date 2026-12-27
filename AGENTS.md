@@ -9,7 +9,7 @@ Matchstick 4.0 is a 2-layer, 40 x 34 mm KiCad 10 board. A Seeed XIAO ESP32-C6 (c
 ## Rules
 
 1. **KiCad best practice over legacy.** Do not preserve Matchstick 3.0 flaws for fidelity (missing library tables, symbol/library mismatches, missing no-connect flags). Record deviations from 3.0 in `docs/pin-mapping.md`.
-2. **The 4.0 schematic is frozen.** Make no circuit changes (parts, values, nets, wiring) to `Matchstick-4.0.kicad_sch`; only metadata such as the title block and revision may change. Improvements that need a schematic change are recorded in `docs/design-review.md` for the next revision and are not implemented here. PCB-only work (placement, routing, board setup, silkscreen) is allowed.
+2. **The 4.0 schematic is frozen.** Make no circuit changes (parts, values, nets, wiring) to `Matchstick-4.0.kicad_sch`; only metadata such as the title block and revision may change. One recorded exception: the Footprint and Value text of the mounting holes H1/H2 (M2 to M1, 2026-12-26, see `docs/pin-mapping.md`). Improvements that need a schematic change are recorded in `docs/design-review.md` for the next revision and are not implemented here. PCB-only work (placement, routing, board setup, silkscreen) is allowed.
 3. **Keep ERC and DRC clean.** After any change run:
    ```sh
    K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli   # macOS path; kicad-cli is not on PATH
@@ -41,7 +41,7 @@ Matchstick 4.0 is a 2-layer, 40 x 34 mm KiCad 10 board. A Seeed XIAO ESP32-C6 (c
 **Mechanical and layout**
 - Board outline x 166.05..206.0, y 87.5..121.5 mm (centre 186.025, 104.5). Edge strips y 87.5..89.0 and 120.0..121.5 carry no tracks, vias or pads.
 - XIAO (U1) is on B.Cu, rotated -90, USB-C end at the left edge, antenna at the right. **Antenna keepout** x 185.35..189.15, y 95.6..114.4, no copper on any layer. **Under-module keepout** on B.Cu, x 166.85..183.75, y 102.4..107.6 (no tracks, vias or pour); this is in the U1 footprint.
-- Signals from the XIAO to U2 and J4 pass through the top neck (y 89..95.6) or bottom neck (y 114.4..120). Mounting holes H1/H2 (x 186.025, y 90.7 and 118.3) narrow those necks. Full constraint list and route: `docs/routing.md`.
+- Signals from the XIAO to U2 and J4 pass through the top neck (y 89..95.6) or bottom neck (y 114.4..120). The M1 mounting holes H1 (204.0, 89.65), H2 (180.0, 117.0) and H3 (204.0, 119.35) are outside the antenna keepout; H1 and H3 are beside the J4 housing (the M1 footprint has no courtyard for that reason) and as close to the edge strips as they can go. H3 is board-only (no schematic symbol). Full constraint list and route: `docs/routing.md`.
 - Front: J4, C2, SW1, SW2, D1, D2, R1, R2. Back: U1, U2, C1.
 - Do not add copper or vias in a keepout to fix a DRC or routing problem; re-route instead.
 
@@ -49,14 +49,14 @@ Matchstick 4.0 is a 2-layer, 40 x 34 mm KiCad 10 board. A Seeed XIAO ESP32-C6 (c
 
 ## Silkscreen art
 
-The front art is the generated footprint `Logo:callisto-rays` (halftone cat plus straight sunburst) placed at X 186.025, Y 104.5, front side, rotation 0, reference hidden, board-only. Three alternative styles (`callisto-wavy`, `-groovy`, `-spiral`, previews in `docs/img/logo-variants/`) are in `libs/Logo.pretty/` but not placed on the board; `scripts/swap_logo.py` swaps one in, which is a PCB change, so render the 3D previews afterwards. Regenerate a footprint only if the art, board outline or pad positions change; the recipe, the styles and the fixed constants are in `scripts/README.md`. Never commit a generated footprint that fails `check_min_feature.py`. The scripts need two Pythons: a normal venv (`scripts/requirements.txt`) and KiCad's bundled Python (`pcbnew`). The back-side CALLISTO title is the generated footprint `Logo:callisto-title` (Barlow Condensed Black Italic, filled letters, dotted extrusion, solid outlines) placed at X 175.8, Y 91.0 on B.Cu so it reads correctly from the back; `scripts/make_wordmark.py` regenerates it and `scripts/swap_title.py` puts it on the board. The old MATCHSTICK / 0x04 / CALLISTO back text was removed. The other back labels are plain KiCad text. A solid 5 x 5 mm square on the back under the XIAO is reserved for JLCPCB's serial-number barcode; do not put other silk there.
+The front art is the generated footprint `Logo:callisto-rays` (halftone cat plus straight sunburst) placed at X 186.025, Y 104.5, front side, rotation 0, reference hidden, board-only. Three alternative styles (`callisto-wavy`, `-groovy`, `-spiral`, previews in `docs/img/logo-variants/`) are in `libs/Logo.pretty/` but not placed on the board; `scripts/swap_logo.py` swaps one in, which is a PCB change, so render the 3D previews afterwards. Regenerate a footprint only if the art, board outline or pad positions change; the recipe, the styles and the fixed constants are in `scripts/README.md`. Never commit a generated footprint that fails `check_min_feature.py`. The scripts need two Pythons: a normal venv (`scripts/requirements.txt`) and KiCad's bundled Python (`pcbnew`). The back-side CALISTO title is the generated footprint `Logo:callisto-title` (Barlow Black Italic, filled letters, dotted extrusion, solid outlines) spanning the whole top strip, placed at X 183.2, Y 91.1 on B.Cu so it reads correctly from the back (canvas 32.0 x 5.8 mm, x 167.2 to 199.2, clear of J4 pad 8 and the XIAO's pin-1 mark); `scripts/make_wordmark.py` regenerates it and `scripts/swap_title.py` puts it on the board. The same generator makes `Logo:matchstick-4.0` (MATCH / STICK / 4.0, three right-aligned lines) placed at X 194.6, Y 115.4 on B.Cu below U2; the U2 reference text sits at X 198.4, Y 107.0 to leave that area free. The old MATCHSTICK / 0x04 / CALLISTO back text was removed. The other back labels are plain KiCad text. A solid 5 x 5 mm square on the back under the XIAO is reserved for JLCPCB's serial-number barcode; do not put other silk there.
 
 ## Repository map
 
 ```
 Matchstick-4.0.kicad_pro / .kicad_sch / .kicad_pcb / .kicad_dru   KiCad project
 sym-lib-table, fp-lib-table                                      project libraries (-> libs/)
-libs/                 Seeed (XIAO), Custom (74HCT125D), SparkFun (button), Logo (silk art)
+libs/                 Seeed (XIAO), Custom (74HCT125D), SparkFun (button), Logo (silk art), MountingHole (M1)
 docs/                 research and decisions; design-review.md is the improvement backlog
 docs/img/             3D previews (must match the board), source photo for the art
 scripts/              silkscreen-art generators, render_3d.sh

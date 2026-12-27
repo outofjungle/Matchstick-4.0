@@ -197,4 +197,4 @@ for i in range(out.OutlineCount()):
     sh.SetLayer(pcbnew.F_SilkS if SIDE == 'F' else pcbnew.B_SilkS); sh.SetWidth(0); sh.SetFilled(True); fp.Add(sh); n += 1
 os.makedirs(lib, exist_ok=True)
 pcbnew.PCB_IO_KICAD_SEXPR().FootprintSave(lib, fp)
-print(f"{STYLE}: {name}: {ST["n"]} arms -> {n} ink pieces, origin offset ({cx:.3f}, {cy:.3f}); board x {el:.2f}..{er:.2f} y {et:.2f}..{eb:.2f}; cat knockout {'yes' if cat else 'NO'}")
+print(f"{STYLE}: {name}: {ST['n']} arms -> {n} ink pieces, origin offset ({cx:.3f}, {cy:.3f}); board x {el:.2f}..{er:.2f} y {et:.2f}..{eb:.2f}; cat knockout {'yes' if cat else 'NO'}")

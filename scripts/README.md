@@ -35,7 +35,7 @@ The target is the JLCPCB **standard** silkscreen process: strokes and spacing of
 | `check_min_feature.py` | normal Python (venv) | Measures the narrowest ink and gap in a finished footprint and exits 1 if any strip or channel is narrower than the limit. |
 | `make_wordmark.py` | normal Python (venv) | Retro title lettering (border, infill, halo, drop shadow) to a contour JSON; see below. |
 | `swap_logo.py` | **KiCad's Python** | Replaces the front logo footprint on the board with another `callisto-*` style. |
-| `swap_title.py` | **KiCad's Python** | Replaces the back title on the board with a `callisto-title-*` footprint. |
+| `swap_title.py` | **KiCad's Python** | Puts a generated back-silk art footprint (`callisto-title`, `matchstick-4.0`) on the board at a given position, replacing an earlier one of the same name. |
 | `render_3d.sh` | `kicad-cli` | Regenerates the README's 3D previews. |
 
 Two kinds of Python are needed:
@@ -80,26 +80,37 @@ To use a style, in KiCad (closed during editing, or reload the board): place `Lo
 
 ## Back title lettering
 
-The CALLISTO title on the back is retro 3D lettering in the style of 90s computer-generated logos: heavy slanted sans-serif letters, filled solid, with a solid outline around the whole group and the letters extruded toward the lower right. A bare keyline separates the letters from the extrusion, which is drawn as an outline filled with halftone dots. `make_wordmark.py` builds it as exact vector geometry (sharp corners, straight sweeps) and the result is the footprint `Logo:callisto-title`.
+The CALISTO title on the back is retro 3D lettering in the style of 90s computer-generated logos: heavy slanted sans-serif letters, filled solid, with a solid outline around the whole group and the letters extruded toward the lower right. A bare keyline separates the letters from the extrusion, which is drawn as an outline filled with halftone dots. `make_wordmark.py` builds it as exact vector geometry (sharp corners, straight sweeps) and the result is the footprint `Logo:callisto-title`.
 
 Options of `make_wordmark.py`: `--infill fill|none` (filled or bare letters), `--shadow dots|solid|bands` (extrusion fill; bands are stacked stripes like the reference), `--width`, `--border` 0.15 mm, `--keyline` 0.20 mm, `--extrude-x/-y` 1.1 x 1.5 mm, `--tracking` 0.03 em, dots 0.20 mm at 0.35 mm pitch. Bare pockets under 0.09 mm2 are filled, because they cannot print.
 
-The font is **Barlow Condensed Black Italic**, licensed under the SIL Open Font License, from [Google Fonts](https://fonts.google.com/specimen/Barlow+Condensed). The font file is not in this repository; download it once:
+The title font is **Barlow Black Italic** (the wider cut; **Barlow Condensed Black Italic** is used for MATCH / STICK / 4.0), licensed under the SIL Open Font License, from [Google Fonts](https://fonts.google.com/specimen/Barlow). The font files are not in this repository; download them once:
 
 ```sh
+curl -L -o /tmp/art/Barlow-BlackItalic.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/barlow/Barlow-BlackItalic.ttf
 curl -L -o /tmp/art/BarlowCondensed-BlackItalic.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/BarlowCondensed-BlackItalic.ttf
 ```
 
 ```sh
-# canvas 17.2 x 5.0 mm, centred at (175.8, 91.0)
-$V scripts/make_wordmark.py /tmp/art/BarlowCondensed-BlackItalic.ttf /tmp/art/title.json --width 17.2 --infill fill --shadow dots
-$KP scripts/trace_to_footprint.py /tmp/art/title.json libs/Logo.pretty callisto-title 175.8 91.0 "CALLISTO title lettering"
+# canvas 32.0 x 5.8 mm, centred at (183.2, 91.1): the whole top strip
+$V scripts/make_wordmark.py /tmp/art/Barlow-BlackItalic.ttf /tmp/art/title.json --text CALISTO --width 32.0 --height 5.8 --infill fill --shadow dots \
+    --tracking 0.28 --extrude-x 1.3 --extrude-y 1.5
+$KP scripts/trace_to_footprint.py /tmp/art/title.json libs/Logo.pretty callisto-title 183.2 91.1 "CALISTO title lettering"
 $V scripts/check_min_feature.py libs/Logo.pretty/callisto-title.kicad_mod 0.15 160
 # put it on the board (removes the previous title), then render the previews
-$KP scripts/swap_title.py Matchstick-4.0.kicad_pcb libs/Logo.pretty callisto-title
+$KP scripts/swap_title.py Matchstick-4.0.kicad_pcb libs/Logo.pretty callisto-title 183.2 91.1
 ```
 
-The canvas is the free strip on the back between the mounting hole and the board edge (x 167.2 to 184.4, y 88.0 to 94.0), above the XIAO's pin-1 mark. The art is drawn as it reads from the printed side, and the footprint is flipped to B.Cu so KiCad mirrors it correctly.
+**MATCH / STICK / 4.0.** The board name below U2 is the same style on three right-aligned lines (`|` separates the lines; `--align right --anchor right`). The canvas is 13.6 x 10.8 mm centred at (194.6, 115.4):
+
+```sh
+$V scripts/make_wordmark.py /tmp/art/BarlowCondensed-BlackItalic.ttf /tmp/art/m40.json --text "MATCH|STICK|4.0" --align right --anchor right \
+    --width 13.6 --height 10.8 --infill fill --shadow dots --tracking 0.06 --line-gap 0.25 --extrude-x 1.3 --extrude-y 1.5
+$KP scripts/trace_to_footprint.py /tmp/art/m40.json libs/Logo.pretty matchstick-4.0 194.6 115.4 "MATCH STICK 4.0 stacked lettering"
+$KP scripts/swap_title.py Matchstick-4.0.kicad_pcb libs/Logo.pretty matchstick-4.0 194.6 115.4
+```
+
+The title canvas is the whole top strip on the back (x 167.2 to 199.2, y 88.2 to 94.0): from the XIAO end to J4's first pad, above the XIAO's pin-1 mark. The art is drawn as it reads from the printed side, and the footprint is flipped to B.Cu so KiCad mirrors it correctly.
 
 ## Verifying the print limit
 

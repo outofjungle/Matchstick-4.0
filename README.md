@@ -103,17 +103,18 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 | R1, R2 | 330 Ω | `Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder` | 2 | LED current limiting |
 | C1 | 0.1 µF | `Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder` | 1 | U2 supply decoupling |
 | C2 | 1000 µF | `Capacitor_SMD:CP_Elec_10x10.5` | 1 | +5V bulk capacitor |
-| H1, H2 | MountingHole M2 | `MountingHole:MountingHole_2.2mm_M2` | 2 | Unplated 2.2 mm mounting holes, ungrounded |
+| H1, H2 | MountingHole M1 | `MountingHole:MountingHole_1.2mm_M1` | 2 | Unplated 1.2 mm mounting holes for M1 screws, ungrounded |
+| H3 | MountingHole M1 | `MountingHole:MountingHole_1.2mm_M1` | 1 | Third M1 hole, board-only (no schematic symbol, not in the BOM) |
 
 ### PCB
 
 - 2 layers, 1.6 mm, 40 × 34 mm.
 - **Back side (B.Cu):** U1 (XIAO), U2 (74HCT125D), C1. **Front side (F.Cu):** J4, C2, SW1, SW2, D1, D2, R1, R2.
-- Two unplated M2 mounting holes (H1, H2) at x = 186.0 mm, centred between the left and right edges, at y = 90.7 and 118.3 mm (mirrored about the board's horizontal centre line at y = 104.5). The pad rows of the XIAO run along the top and bottom of the board; the switch/LED clusters sit above and below C2.
+- Three unplated M1 mounting holes (1.2 mm drill): H1 at x = 204.0, y = 89.65 mm and H3 at x = 204.0, y = 119.35 mm (top and bottom right, beside the terminal block, mirrored about the board's horizontal centre line at y = 104.5), and H2 at x = 180.0, y = 117.0 mm (bottom, left of the antenna). H1 and H2 are on a diagonal, and three points hold the board flat without pivoting. The old centre holes no longer narrow the top and bottom necks. H3 is a board-only footprint, so the schematic has no symbol for it. M1 footprint: `libs/MountingHole.pretty` (not in the stock library).
 - U1's footprint carries an **antenna keepout** (no copper on any layer at the antenna end) and a **keepout under the module's bottom test pads** on its own side. See [`docs/xiao-esp32c6.md`](docs/xiao-esp32c6.md).
 - Routed: the +5V trunk is 2.0 mm wide (0.8 mm for the branch to U2/C1); signals are 0.4 mm; vias are 0.8/0.4 mm (1.2/0.6 mm for +5V). Ground is a copper pour on both layers, stitched with 17 vias.
 - **Silkscreen art (front):** the generated footprint `Logo:callisto-rays` (a halftone cat with a straight sunburst across the board). The source photo is [`docs/img/callisto.png`](docs/img/callisto.png); the steps to regenerate it, and the other styles, are in [`scripts/README.md`](scripts/README.md).
-- **Silkscreen (back):** the CALLISTO title is generated retro 3D lettering (`Logo:callisto-title`: filled letters, dotted extrusion; recipe in [`scripts/README.md`](scripts/README.md))). A solid 5 × 5 mm square under the XIAO is reserved for JLCPCB's serial-number barcode. When ordering, choose 5 × 5 mm and "Specify Position".
+- **Silkscreen (back):** the CALISTO title and the stacked MATCH / STICK / 4.0 lettering below U2 are generated retro 3D art (`Logo:callisto-title`, `Logo:matchstick-4.0`: filled letters, dotted extrusion; recipe in [`scripts/README.md`](scripts/README.md))). A solid 5 × 5 mm square under the XIAO is reserved for JLCPCB's serial-number barcode. When ordering, choose 5 × 5 mm and "Specify Position".
 
 ## Repository layout
 
@@ -161,7 +162,8 @@ On the XIAO module itself (not on any pad): the **K1 button resets** the chip (c
 | `libs/Seeed.kicad_sym`, `libs/Seeed_SMD.pretty` | `XIAO_ESP32C6` symbol and footprint | U1 |
 | `libs/Custom.kicad_sym` | `74HCT125D` symbol | U2 |
 | `libs/SparkFun.kicad_sym`, `libs/SparkFun.pretty` | `SparkFun_COM-08720` symbol and footprint | SW1, SW2 |
-| `libs/Logo.pretty` | `callisto-rays` (plus alternative styles) | Front silkscreen art (halftone cat and sunburst) |
+| `libs/Logo.pretty` | `callisto-rays` (plus alternative styles), `callisto-title`, `matchstick-4.0` | Front silkscreen art (halftone cat and sunburst); back silkscreen lettering |
+| `libs/MountingHole.pretty` | `MountingHole_1.2mm_M1` | H1, H2 (an M1 hole is not in KiCad's stock library) |
 
 The same parts also live in the author's [outofjungle-kicad-library](https://github.com/outofjungle/outofjungle-kicad-library). That repo is the master copy for new parts, and the copies in `libs/` are a snapshot taken at this commit. Standard KiCad libraries (`Device`, `Connector`, `power`, `Resistor_SMD`, and so on) come with KiCad.
 
