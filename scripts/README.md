@@ -40,6 +40,7 @@ The target is the JLCPCB **standard** silkscreen process: strokes and spacing of
 | `swap_logo.py` | **KiCad's Python** | Replaces the front logo footprint on the board with another `callisto-*` style. |
 | `swap_title.py` | **KiCad's Python** | Puts a generated back-silk art footprint (`callisto-title`, `matchstick-4.0`) on the board at a given position, replacing an earlier one of the same name. |
 | `render_3d.sh` | `kicad-cli` | Regenerates the README's 3D previews (black solder mask, white silkscreen, component models shown). The look is the `matchstick-black` preset in `render-config/10.0/3d_viewer.json`, selected through `KICAD_CONFIG_HOME`, so it does not depend on the 3D-viewer settings of whoever runs it. |
+| `render_schematic.sh` | `kicad-cli`, headless Chrome, `python3` | Regenerates `docs/img/schematic.png` for the README: exports the schematic to SVG, crops it to the circuit and rasterises it. Run after a schematic change (metadata-only changes do not alter the picture). |
 
 Two kinds of Python are needed:
 

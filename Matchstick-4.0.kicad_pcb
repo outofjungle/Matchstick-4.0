@@ -18573,7 +18573,7 @@
 		(descr "SMD capacitor, aluminum electrolytic, Vishay 1010, 10.0x10.5mm, http://www.vishay.com/docs/28395/150crz.pdf")
 		(tags "capacitor electrolytic")
 		(property "Reference" "C2"
-			(at -0.32728 -2.765797 22)
+			(at 6.499158 -5.687552 22)
 			(layer "F.SilkS")
 			(uuid "a20febc6-39b2-4dea-9c9a-b43aa7523516")
 			(effects
