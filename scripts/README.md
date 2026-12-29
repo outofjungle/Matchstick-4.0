@@ -35,7 +35,7 @@ The target is the JLCPCB **standard** silkscreen process: strokes and spacing of
 | `check_min_feature.py` | normal Python (venv) | Measures the narrowest ink and gap in a finished footprint and exits 1 if any strip or channel is narrower than the limit. |
 | `make_button_model.py` | CadQuery (same venv as below) | Writes the simplified 3D STEP model of the SparkFun SMD button, `libs/3d/SparkFun_COM-08720.step`. |
 | `make_xiao_model.py` | CadQuery (needs `pip install cadquery`; runs under KiCad's bundled Python 3.9 in a venv) | Writes the simplified 3D STEP model of the XIAO module, `libs/3d/XIAO_ESP32C6.step`. |
-| `make_datablock.py` | normal Python (venv) | Square 4 x 4 monospaced text block (`labs-2026`) with frame and inverted bar, to a contour JSON. |
+| `make_datablock.py` | normal Python (venv) | Slanted label plate with a framed 4-row monospaced logo (`labs-2026`): solid label area, frame, inverted bar, to a contour JSON. |
 | `make_wordmark.py` | normal Python (venv) | Retro title lettering (border, infill, halo, drop shadow) to a contour JSON; see below. |
 | `swap_logo.py` | **KiCad's Python** | Replaces the front logo footprint on the board with another `callisto-*` style. |
 | `swap_title.py` | **KiCad's Python** | Puts a generated back-silk art footprint (`callisto-title`, `matchstick-4.0`) on the board at a given position, replacing an earlier one of the same name. |
@@ -132,13 +132,15 @@ Result for the committed footprints (2026-12-26): `callisto-rays`, `-wavy`, `-gr
 - **Pad knockouts:** these are rectangles (pad box plus 0.5 mm), which gives the blocky gaps around C2, the switches and J4.
 - **Back side:** `make_sunburst.py ... B` generates a back-silk version, but the board does not use it. Back labels and text are plain KiCad text, not generated.
 
-**Maker mark `labs-2026`.** A 5.5 mm square: frame, two plain hex rows, a solid bar with LABS knocked out, a plain year row, in IBM Plex Mono Bold (SIL OFL, [Google Fonts](https://fonts.google.com/specimen/IBM+Plex+Mono)); cap height 1.0 mm, corner radius 0.3 mm. Download the font once: `curl -L -o /tmp/art/IBMPlexMono-Bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Bold.ttf`.
+**Maker mark `labs-2026`.** A 18.61 x 5.5 mm parallelogram leaning right by 7 degrees (the angle of Barlow Italic, as in the CALISTO title). The left 12.93 mm is a solid label area to write on; its outer edge stops 1.23 mm short of the silk line at the XIAO's antenna end (x 187.15), the same inset as the logo end has from the line at x 166.15, and it covers the H2 mounting hole (the fab clips silk at the drill). The generator can cut a round clearance out of the plate with `--hole X Y R` (canvas coordinates), which this board does not use; attached to it is the 5.0 mm logo in a 0.15 mm frame: two plain hex rows, a solid bar with LABS knocked out, a plain year row, 1.0 mm cap height, outer corner radius 0.3 mm, all sheared with the plate. The font is Sono (SIL OFL, [Google Fonts](https://fonts.google.com/specimen/Sono)), a monospaced sans-serif with rounded terminals, instantiated at weight 650 (700 passes the 0.15 mm check, 750 does not). The generator drops the dot in Sono's zero, which is too fine for silk. Get the font and make the static instance once:
 
 ```sh
-$V scripts/make_datablock.py /tmp/art/IBMPlexMono-Bold.ttf /tmp/art/labs.json --size 5.5
-$KP scripts/trace_to_footprint.py /tmp/art/labs.json libs/Logo.pretty labs-2026 170.1 117.9 "maker mark block"
+mkdir -p /tmp/art && curl -L -o "/tmp/art/Sono-VF.ttf" "https://raw.githubusercontent.com/google/fonts/main/ofl/sono/Sono%5BMONO%2Cwght%5D.ttf"
+$V -m fontTools.varLib.instancer /tmp/art/Sono-VF.ttf MONO=1 wght=650 -o /tmp/art/Sono-650.ttf
+$V scripts/make_datablock.py /tmp/art/Sono-650.ttf /tmp/art/labs.json --label 12.932
+$KP scripts/trace_to_footprint.py /tmp/art/labs.json libs/Logo.pretty labs-2026 176.6537 117.9 "Maker-mark plate: slanted solid label area plus framed 0x76 / 6563 / LABS / 2026 logo; see scripts/"
 $V scripts/check_min_feature.py libs/Logo.pretty/labs-2026.kicad_mod 0.15 160
-$KP scripts/swap_title.py Matchstick-4.0.kicad_pcb libs/Logo.pretty labs-2026 170.1 117.9
+$KP scripts/swap_title.py Matchstick-4.0.kicad_pcb libs/Logo.pretty labs-2026 176.6537 117.9
 ```
 
 **XIAO and button 3D models.** `libs/3d/XIAO_ESP32C6.step` and `libs/3d/SparkFun_COM-08720.step` are generated, not drawn by hand, so it can be tuned in the script and rebuilt: create a venv from KiCad's Python (`$KP -m venv cq && cq/bin/pip install cadquery`), then `cq/bin/python scripts/make_xiao_model.py libs/3d/XIAO_ESP32C6.step` and `cq/bin/python scripts/make_button_model.py libs/3d/SparkFun_COM-08720.step`. Re-render the previews afterwards.
